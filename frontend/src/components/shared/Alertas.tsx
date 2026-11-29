@@ -115,7 +115,7 @@ export function Alertas() {
           unstyled: true,
           classNames: {
             toast:
-              "flex items-center gap-3 w-[356px] rounded-xl border-2 bg-white px-4 py-3.5 shadow-lg text-black",
+              "flex items-center gap-3 w-[356px] rounded-xl border-2 bg-white px-4 py-3.5 shadow-lg text-black select-none touch-none cursor-grab active:cursor-grabbing",
             title: "text-sm font-semibold",
             description: "text-sm text-zinc-600",
             success: "border-green-600 [&_[data-icon]]:text-green-600",

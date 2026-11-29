@@ -1,5 +1,6 @@
 import {
   apiUrl,
+  cabecalhoAutorizacao,
   type ComponentePagina,
   type IconeMenu,
   type PaginaResumo,
@@ -87,21 +88,44 @@ export function montarItensMenu(
   );
 }
 
-// funciona no servidor e no navegador
-// se a API estiver fora do ar, sobram só as rotas fixas
-// as páginas do banco também não abririam sem a API
-export async function buscarItensMenu(
-  administrador = false,
-): Promise<ItemMenu[]> {
+// lista completa de páginas do banco, sem filtrar por quem está vendo
+// devolve null se a API estiver fora do ar
+// sem o token de um administrador, o backend só devolve as páginas do tipo "Totem"
+export async function buscarPaginasResumo(
+  token?: string,
+): Promise<PaginaResumo[] | null> {
   try {
-    const resposta = await fetch(`${apiUrl}/paginas`, { cache: "no-store" });
-    if (!resposta.ok) return itensReserva(administrador);
+    const resposta = await fetch(`${apiUrl}/paginas`, {
+      cache: "no-store",
+      headers: cabecalhoAutorizacao(token),
+    });
+    if (!resposta.ok) return null;
 
     const dados = await resposta.json();
-    return montarItensMenu(Array.isArray(dados) ? dados : [], administrador);
+    return Array.isArray(dados) ? dados : null;
   } catch {
-    return itensReserva(administrador);
+    return null;
   }
+}
+
+// itens do menu a partir das páginas já buscadas
+// se a API estiver fora do ar então paginas = null, sobram só as rotas fixas
+// as páginas do banco também não abririam sem a API
+export function itensDoMenu(
+  paginas: PaginaResumo[] | null,
+  administrador = false,
+): ItemMenu[] {
+  return paginas
+    ? montarItensMenu(paginas, administrador)
+    : itensReserva(administrador);
+}
+
+// funciona no servidor e no navegador
+export async function buscarItensMenu(
+  administrador = false,
+  token?: string,
+): Promise<ItemMenu[]> {
+  return itensDoMenu(await buscarPaginasResumo(token), administrador);
 }
 
 export async function buscarItensMenuNoNavegador(): Promise<ItemMenu[]> {

@@ -126,14 +126,21 @@ export async function mensagemDeErro(resposta: Response, padrao: string) {
   return padrao;
 }
 
+// cabeçalho com o token da sessão, usado só nas chamadas feitas pelo servidor do Next
+export function cabecalhoAutorizacao(token?: string): Record<string, string> {
+  return token ? { Authorization: `Bearer ${token}` } : {};
+}
+
 // busca uma página pelo slug e devolve null se não existir ou se a API estiver fora do ar
+// páginas do tipo "Administrador" só vêm com o token de um administrador, sem ele, o backend diz que não existe
 export async function buscarPaginaPorSlug(
   slug: string,
+  token?: string,
 ): Promise<PaginaCompleta | null> {
   try {
     const resposta = await fetch(
       `${apiUrl}/paginas/${encodeURIComponent(slug)}`,
-      { cache: "no-store" },
+      { cache: "no-store", headers: cabecalhoAutorizacao(token) },
     );
 
     if (!resposta.ok) return null;

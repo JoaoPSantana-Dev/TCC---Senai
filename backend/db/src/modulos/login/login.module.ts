@@ -8,7 +8,11 @@ import { RecuperarSenhaController } from './recuperar-senha.controller';
 import { DoisFatoresService } from './dois-fatores.service';
 import { RecuperarSenhaService } from './recuperar-senha.service';
 import { EmailService } from './email.service';
-import { AdministradorGuard, JwtAuthGuard } from './jwt-auth.guard';
+import {
+  AdministradorGuard,
+  JwtAuthGuard,
+  JwtAuthOpcionalGuard,
+} from './jwt-auth.guard';
 
 @Module({
   imports: [
@@ -31,8 +35,9 @@ import { AdministradorGuard, JwtAuthGuard } from './jwt-auth.guard';
     RecuperarSenhaService,
     EmailService,
     JwtAuthGuard,
+    JwtAuthOpcionalGuard,
     AdministradorGuard,
   ],
-  exports: [JwtModule, JwtAuthGuard, AdministradorGuard],
+  exports: [JwtModule, JwtAuthGuard, JwtAuthOpcionalGuard, AdministradorGuard],
 })
 export class LoginModule {}

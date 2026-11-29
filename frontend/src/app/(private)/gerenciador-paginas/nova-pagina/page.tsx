@@ -1,12 +1,12 @@
 "use client";
 
+import { capitalizarPrimeira } from "@/lib/capitalizar";
 import { HeaderPrivate } from "@/components/shared/HeaderPrivate";
 import { useRouter } from "next/navigation";
 import { useState, type SubmitEvent } from "react";
 import { toast } from "sonner";
 import Link from "next/link";
 import {
-  apiUrl,
   criarSlug,
   limiteNomePagina,
   mensagemDeErro,
@@ -44,7 +44,7 @@ export default function NovaPagina() {
     setCriando(true);
 
     try {
-      const resposta = await fetch(`${apiUrl}/paginas/`, {
+      const resposta = await fetch("/api/admin-paginas", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -104,7 +104,7 @@ export default function NovaPagina() {
                 type="text"
                 maxLength={limiteNomePagina}
                 value={nomePagina}
-                onChange={(e) => setNomePagina(e.target.value)}
+                onChange={(e) => setNomePagina(capitalizarPrimeira(e.target.value))}
                 placeholder="Exemplo: Homepage, Vagas de Emprego"
                 aria-describedby="endereco-pagina"
                 className="p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
