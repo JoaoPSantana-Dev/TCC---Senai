@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { Montserrat } from "next/font/google";
 import "./globals.css";
 import { Alertas } from "@/components/shared/Alertas";
-import { obterSessao } from "@/lib/sessao";
-import { DetectorInaividade } from "@/components/shared/DetectorInatividade";
+// import { obterSessao } from "@/lib/sessao";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -12,8 +11,8 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: "Totem SENAI",
-  description: "Software para o totem do SENAI Mariano Ferraz",
+  title: "S-Hub",
+  description: "Software de informações do SENAI Mariano Ferraz",
 };
 
 export default async function RootLayout({
@@ -21,15 +20,15 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const sessao = await obterSessao();
-  const ehVisitante = sessao?.funcao === "Visitante";
+  // const sessao = await obterSessao();
+  // const ehVisitante = sessao?.funcao === "Visitante";
 
   return (
     <html lang="pt-BR" className={`${montserrat.variable} font-sans`}>
       <body className="h-full flex">
         {children}
         <Alertas />
-        {ehVisitante && <DetectorInaividade />}
+        {/* {ehVisitante} */}
       </body>
     </html>
   );

@@ -1,6 +1,5 @@
 import type { ComponentType } from "react";
 import { LinhaSobre } from "@/components/shared/LinhaSobre";
-import { TelaDescanso } from "@/app/(public)/descanso/components/TelaDescanso";
 import {
   CartaoMenu,
   iconesMenu,
@@ -102,54 +101,6 @@ export const registroComponentes: Record<string, DefinicaoComponente> = {
         rotulo: "Texto à esquerda e imagem à direita (desmarque para inverter)",
         tipo: "booleano",
         padrao: true,
-      },
-    ],
-  },
-
-  TelaDescanso: {
-    rotulo: "Tela de descanso",
-    componente: TelaDescanso,
-    campos: [
-      {
-        nome: "titulo",
-        rotulo: "Título",
-        tipo: "texto",
-        obrigatorio: true,
-        maximo: 150,
-        padrao: "",
-      },
-      {
-        nome: "nomeImagem",
-        rotulo: "Imagem",
-        tipo: "select",
-        obrigatorio: true,
-        opcoes: imagens,
-        padrao: imagens[0].valor,
-      },
-      {
-        nome: "alt",
-        rotulo: "Descrição da imagem (acessibilidade)",
-        tipo: "texto",
-        maximo: 200,
-        padrao: "",
-      },
-      {
-        nome: "textoBotao",
-        rotulo: "Texto do botão",
-        tipo: "texto",
-        obrigatorio: true,
-        maximo: 60,
-        padrao: "Clique para começar",
-      },
-      {
-        nome: "destino",
-        rotulo: "Para onde o botão leva",
-        tipo: "texto",
-        obrigatorio: true,
-        maximo: 200,
-        formato: "caminho",
-        ajuda: "Caminho interno da página. Exemplo: /homepage",
-        padrao: "/homepage",
       },
     ],
   },

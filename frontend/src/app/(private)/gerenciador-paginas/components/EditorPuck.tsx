@@ -7,7 +7,6 @@ import { Puck, type Config, type Data } from "@puckeditor/core";
 import { toast } from "sonner";
 import { alerta } from "@/lib/alerta";
 import {
-  apiUrl,
   mensagemDeErro,
   validarDadosBasicos,
   type ComponentePagina,
@@ -165,7 +164,7 @@ export function EditorPuck({ slug, dadosIniciais }: EditorPuckProps) {
     salvandoRef.current = true;
     try {
       const resposta = await fetch(
-        `${apiUrl}/paginas/${encodeURIComponent(slug)}`,
+        `/api/admin-paginas/${encodeURIComponent(slug)}`,
         {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },

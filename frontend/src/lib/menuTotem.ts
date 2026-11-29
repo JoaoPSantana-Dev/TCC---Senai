@@ -1,5 +1,6 @@
 import {
   apiUrl,
+  cabecalhoAutorizacao,
   type ComponentePagina,
   type IconeMenu,
   type PaginaResumo,
@@ -89,9 +90,15 @@ export function montarItensMenu(
 
 // lista completa de páginas do banco, sem filtrar por quem está vendo
 // devolve null se a API estiver fora do ar
-export async function buscarPaginasResumo(): Promise<PaginaResumo[] | null> {
+// sem o token de um administrador, o backend só devolve as páginas do tipo "Totem"
+export async function buscarPaginasResumo(
+  token?: string,
+): Promise<PaginaResumo[] | null> {
   try {
-    const resposta = await fetch(`${apiUrl}/paginas`, { cache: "no-store" });
+    const resposta = await fetch(`${apiUrl}/paginas`, {
+      cache: "no-store",
+      headers: cabecalhoAutorizacao(token),
+    });
     if (!resposta.ok) return null;
 
     const dados = await resposta.json();
@@ -116,8 +123,9 @@ export function itensDoMenu(
 // funciona no servidor e no navegador
 export async function buscarItensMenu(
   administrador = false,
+  token?: string,
 ): Promise<ItemMenu[]> {
-  return itensDoMenu(await buscarPaginasResumo(), administrador);
+  return itensDoMenu(await buscarPaginasResumo(token), administrador);
 }
 
 export async function buscarItensMenuNoNavegador(): Promise<ItemMenu[]> {

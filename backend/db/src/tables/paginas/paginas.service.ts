@@ -24,6 +24,9 @@ import {
   type ComponenteJson,
 } from './paginas.homepage';
 
+// único tipo de página que quem não é administrador pode ler
+const tipoPublico = 'Totem';
+
 function temCodigo(erro: unknown, codigo: string) {
   return (
     typeof erro === 'object' &&
@@ -132,8 +135,10 @@ export class PaginasService {
   }
 
   // a listagem não precisa do conteúdo
-  async listarTodasPaginas() {
+  // quem não é administrador só recebe as páginas do tipo "Totem"
+  async listarTodasPaginas(administrador = false) {
     const paginas = await this.prisma.pagina.findMany({
+      where: administrador ? undefined : { tipoPagina: tipoPublico },
       select: {
         idPaginas: true,
         slug: true,
@@ -152,11 +157,16 @@ export class PaginasService {
     }));
   }
 
-  async listarUmaPaginaPorSlug(slug: string) {
+  async listarUmaPaginaPorSlug(slug: string, administrador = false) {
     const pagina = await this.prisma.pagina.findUnique({
       where: { slug },
     });
-    if (!pagina) throw new NotFoundException('Página não encontrada');
+
+    // página de administrador some para os outros e devolve "não encontrada",
+    // igual a uma página que não existe, para não revelar que ela existe
+    if (!pagina || (!administrador && pagina.tipoPagina !== tipoPublico)) {
+      throw new NotFoundException('Página não encontrada');
+    }
     return pagina;
   }
 
@@ -228,7 +238,7 @@ export class PaginasService {
         },
       });
 
-      // renomeou ou trocou o tipo, o cartão da homepage acompanha
+      // se renomeou ou trocou o tipo então o cartão da homepage acompanha
       if (
         slug !== slugHomepage &&
         (updatePaginaDto.nomePagina !== undefined ||

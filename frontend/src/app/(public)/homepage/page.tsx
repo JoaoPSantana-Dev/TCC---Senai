@@ -6,14 +6,17 @@ import { buscarPaginaPorSlug } from "@/lib/paginas";
 import { PaginaRenderizada } from "@/components/shared/PaginaRenderizada";
 import { buscarPaginasResumo, itensDoMenu } from "@/lib/menuTotem";
 import { sincronizarCartoes } from "@/lib/cartoesHomepage";
-import { ehAdministrador } from "@/lib/sessao";
+import { ehAdministrador, obterToken } from "@/lib/sessao";
 
 export default async function Homepage() {
   // o menu vem do gerenciador de páginas, se não der, usa o conteúdo de reserva
-  const administrador = await ehAdministrador();
+  const [administrador, token] = await Promise.all([
+    ehAdministrador(),
+    obterToken(),
+  ]);
   const [pagina, paginas] = await Promise.all([
-    buscarPaginaPorSlug("homepage"),
-    buscarPaginasResumo(),
+    buscarPaginaPorSlug("homepage", token),
+    buscarPaginasResumo(token),
   ]);
 
   // os cartões salvos acompanham as páginas, nome atual, só-administrador e páginas apagadas

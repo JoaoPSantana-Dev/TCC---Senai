@@ -6,7 +6,6 @@ import { useState, type SubmitEvent } from "react";
 import { toast } from "sonner";
 import Link from "next/link";
 import {
-  apiUrl,
   criarSlug,
   limiteNomePagina,
   mensagemDeErro,
@@ -44,7 +43,7 @@ export default function NovaPagina() {
     setCriando(true);
 
     try {
-      const resposta = await fetch(`${apiUrl}/paginas/`, {
+      const resposta = await fetch("/api/admin-paginas", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
