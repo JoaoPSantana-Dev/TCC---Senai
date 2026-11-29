@@ -5,6 +5,7 @@ import { ehIconeEscolhido } from "@/lib/iconeSvg";
 import { tiposPagina } from "@/lib/paginas";
 import { PainelNoticiasNoEditor } from "./PainelNoticiasNoEditor";
 import { PainelVagasNoEditor } from "./PainelVagasNoEditor";
+import { CampoTextoPuck } from "./CampoTextoPuck";
 import { SeletorIcone } from "./SeletorIcone";
 import {
   registroComponentes,
@@ -22,12 +23,39 @@ const opcoesSimNao = [
 
 // ---------- componentes ----------
 
+// campo de texto com a primeira letra sempre maiúscula
+function campoTexto(
+  label: string,
+  multilinha: boolean,
+  umItemPorLinha = false,
+): Field {
+  return {
+    type: "custom",
+    render: ({
+      value,
+      onChange,
+    }: {
+      value: unknown;
+      onChange: (valor: unknown) => void;
+    }) => (
+      <FieldLabel label={label}>
+        <CampoTextoPuck
+          value={value}
+          onChange={onChange}
+          multilinha={multilinha}
+          umItemPorLinha={umItemPorLinha}
+        />
+      </FieldLabel>
+    ),
+  };
+}
+
 function campoParaPuck(campo: CampoComponente): Field {
   const label = campo.ajuda ? `${campo.rotulo} (${campo.ajuda})` : campo.rotulo;
 
   switch (campo.tipo) {
     case "textarea":
-      return { type: "textarea", label };
+      return campoTexto(label, true, campo.formato === "linhas");
     case "booleano":
       return { type: "radio", label, options: opcoesSimNao };
     case "select":
@@ -58,7 +86,9 @@ function campoParaPuck(campo: CampoComponente): Field {
         ),
       };
     default:
-      return { type: "text", label };
+      // link interno não pode ser alterado, "/sobre" precisa continuar minúsculo
+      if (campo.formato === "caminho") return { type: "text", label };
+      return campoTexto(label, false);
   }
 }
 
@@ -194,7 +224,7 @@ export function criarConfigPuck(slug: string) {
     components: componentes,
     root: {
       fields: {
-        nomePagina: { type: "text", label: "Nome da página" },
+        nomePagina: campoTexto("Nome da página", false),
         tipoPagina: {
           type: "select",
           label: "Tipo da página",

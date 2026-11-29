@@ -7,6 +7,7 @@ import { MenuUsuario } from "./MenuUsuario";
 import { carregarUsuarioLogado, useUsuarioLogado } from "@/lib/usuarioLogado";
 import { useEffect, useRef, useState } from "react";
 import { Anchor } from "lucide-react";
+import Link from "next/link";
 
 // componente principal do cabeçalho do totem
 // exibe a barra superior com utilitários e, dependendo da rota, ajusta o layout para a homepage ou para as páginas internas
@@ -87,14 +88,16 @@ export function HeaderTotem({
       {pathname !== "/homepage" ? (
         <>
           <figure className="flex h-full items-center justify-center">
-            <Image
-              src="/senai-logo.png"
-              alt="Imagem do logo SENAI"
-              width={256}
-              height={66}
-              className="h-12 w-auto object-contain"
-              loading="eager"
-            />
+            <Link href="/homepage">
+              <Image
+                src="/senai-logo.png"
+                alt="Imagem do logo SENAI"
+                width={256}
+                height={66}
+                className="h-12 w-auto object-contain"
+                loading="eager"
+              />
+            </Link>
           </figure>
 
           {/* menu da conta só para administrador */}

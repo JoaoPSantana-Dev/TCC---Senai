@@ -25,6 +25,14 @@ import {
   type TipoVaga,
 } from "@/lib/vagasEditor";
 import {
+  CampoContato,
+  CampoLista,
+  CampoMascara,
+  CampoSalario,
+  CampoSelecao,
+} from "./CamposVaga";
+import { capitalizarPrimeira } from "@/lib/mascarasVagas";
+import {
   JanelaEditor,
   classeBotaoPrimario,
   classeBotaoSecundario,
@@ -274,6 +282,15 @@ function FormularioVaga({
         {config.campos.map((campo) => {
           const longo = campo.tipo === "textarea";
           const idCampo = `${prefixo}-${campo.nome}`;
+          const definirValor = (valor: string) =>
+            setValores((atual) => ({ ...atual, [campo.nome]: valor }));
+          const propsDoCampo = {
+            id: idCampo,
+            value: valores[campo.nome] ?? "",
+            onChange: definirValor,
+            invalido: Boolean(erros[campo.nome]),
+            placeholder: campo.placeholder,
+          };
 
           return (
             <div
@@ -285,17 +302,29 @@ function FormularioVaga({
                 {campo.obrigatorio && <span className="text-red-600"> *</span>}
               </label>
 
-              {longo ? (
+              {campo.formato === "lista" ? (
+                <CampoLista {...propsDoCampo} />
+              ) : campo.formato === "selecao" ? (
+                <CampoSelecao
+                  {...propsDoCampo}
+                  opcoes={campo.opcoes ?? []}
+                  permiteOutro={campo.permiteOutro ?? false}
+                />
+              ) : campo.formato === "salario" ? (
+                <CampoSalario {...propsDoCampo} />
+              ) : campo.formato === "contato" ? (
+                <CampoContato {...propsDoCampo} />
+              ) : campo.formato ? (
+                <CampoMascara {...propsDoCampo} tipo={campo.formato} />
+              ) : longo ? (
                 <textarea
                   id={idCampo}
                   rows={3}
+                  placeholder={campo.placeholder}
                   value={valores[campo.nome] ?? ""}
                   aria-invalid={erros[campo.nome] ? true : undefined}
                   onChange={(e) =>
-                    setValores((atual) => ({
-                      ...atual,
-                      [campo.nome]: e.target.value,
-                    }))
+                    definirValor(capitalizarPrimeira(e.target.value))
                   }
                   className={classeCampoJanela}
                 />
@@ -304,13 +333,11 @@ function FormularioVaga({
                   id={idCampo}
                   type="text"
                   autoComplete="off"
+                  placeholder={campo.placeholder}
                   value={valores[campo.nome] ?? ""}
                   aria-invalid={erros[campo.nome] ? true : undefined}
                   onChange={(e) =>
-                    setValores((atual) => ({
-                      ...atual,
-                      [campo.nome]: e.target.value,
-                    }))
+                    definirValor(capitalizarPrimeira(e.target.value))
                   }
                   className={classeCampoJanela}
                 />

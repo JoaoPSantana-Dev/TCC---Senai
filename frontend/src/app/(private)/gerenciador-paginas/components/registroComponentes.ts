@@ -43,7 +43,7 @@ export interface CampoComponente {
   maximo?: number;
   opcoes?: OpcaoCampo[];
   ajuda?: string;
-  formato?: "caminho";
+  formato?: "caminho" | "linhas";
 }
 
 export interface DefinicaoComponente {
@@ -229,6 +229,7 @@ export const registroComponentes: Record<string, DefinicaoComponente> = {
         obrigatorio: true,
         maximo: 2000,
         ajuda: "Um item por linha",
+        formato: "linhas",
         padrao: "",
       },
     ],

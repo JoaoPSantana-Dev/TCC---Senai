@@ -1,5 +1,6 @@
 "use client";
 
+import { capitalizarPrimeira } from "@/lib/capitalizar";
 import { HeaderPrivate } from "@/components/shared/HeaderPrivate";
 import { useRouter } from "next/navigation";
 import { useState, type SubmitEvent } from "react";
@@ -103,7 +104,7 @@ export default function NovaPagina() {
                 type="text"
                 maxLength={limiteNomePagina}
                 value={nomePagina}
-                onChange={(e) => setNomePagina(e.target.value)}
+                onChange={(e) => setNomePagina(capitalizarPrimeira(e.target.value))}
                 placeholder="Exemplo: Homepage, Vagas de Emprego"
                 aria-describedby="endereco-pagina"
                 className="p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
