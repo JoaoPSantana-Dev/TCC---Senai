@@ -1,4 +1,4 @@
-import type { HugeiconsIconProps } from "@hugeicons/react";
+import type { DadosIcone } from "@/lib/iconeSvg";
 
 // página setup com tipos, constantes e funções compartilhadas do gerenciador de páginas.
 // as regras de slug e tipo abaixo têm uma cópia no backend em
@@ -27,7 +27,6 @@ export const slugsReservados: readonly string[] = [
   "usuarios",
   "seguranca",
   "api",
-  "biblioteca",
 ];
 
 export interface ComponentePagina {
@@ -61,7 +60,7 @@ export interface PaginaCompleta {
 
 export interface IconeMenu {
   nome: string;
-  dados: HugeiconsIconProps["icon"];
+  dados: DadosIcone;
 }
 
 export function criarSlug(nomePagina: string) {
@@ -127,14 +126,21 @@ export async function mensagemDeErro(resposta: Response, padrao: string) {
   return padrao;
 }
 
+// cabeçalho com o token da sessão, usado só nas chamadas feitas pelo servidor do Next
+export function cabecalhoAutorizacao(token?: string): Record<string, string> {
+  return token ? { Authorization: `Bearer ${token}` } : {};
+}
+
 // busca uma página pelo slug e devolve null se não existir ou se a API estiver fora do ar
+// páginas do tipo "Administrador" só vêm com o token de um administrador, sem ele, o backend diz que não existe
 export async function buscarPaginaPorSlug(
   slug: string,
+  token?: string,
 ): Promise<PaginaCompleta | null> {
   try {
     const resposta = await fetch(
       `${apiUrl}/paginas/${encodeURIComponent(slug)}`,
-      { cache: "no-store" },
+      { cache: "no-store", headers: cabecalhoAutorizacao(token) },
     );
 
     if (!resposta.ok) return null;
