@@ -44,13 +44,18 @@ export function CartaoMenu({
   iconeEscolhido,
 }: CartaoMenuProps) {
   const IconeDoSistema = iconesMenu[icone]?.icone ?? Info;
+  const semente = [...titulo].reduce((soma, c) => soma + c.charCodeAt(0), 0);
+  const atraso = (semente % 7) * 0.8;
+  const duracao = 5 + (semente % 4) * 0.7;
 
   return (
     <Link
-      href={href}
-      className="flex h-full min-h-44 w-56 flex-col items-center justify-center gap-4 rounded-3xl
-        bg-white px-5 py-7 text-center shadow-[0_10px_30px_-10px_rgba(0,0,0,0.18)]
-        transition-all duration-150 hover:shadow-md active:scale-95"
+       href={href}
+      className="h-full items-center flex flex-row p-8 bg-white rounded-2xl ring-1 ring-white/50 animate-flutuar will-change-transform shadow-[0_2px_4px_rgba(0,0,0,0.25),0_10px_20px_rgba(0,0,0,0.3),0_28px_56px_rgba(0,0,0,0.4)] transition-[scale,box-shadow] duration-300 hover:scale-[1.03] hover:shadow-[0_4px_8px_rgba(0,0,0,0.25),0_16px_32px_rgba(0,0,0,0.35),0_40px_80px_rgba(0,0,0,0.5)]"
+      style={{
+        animationDelay: `-${atraso}s`,
+        animationDuration: `${duracao}s`,
+      }}
     >
       <span className="text-red-600">
         {iconeEscolhido ? (
