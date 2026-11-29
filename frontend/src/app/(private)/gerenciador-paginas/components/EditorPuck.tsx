@@ -27,7 +27,10 @@ import {
 } from "./registroComponentes";
 import { criarConfigPuck, dicionarioPuck } from "./PuckConfig";
 import { buscarItensMenuNoNavegador } from "@/lib/menuTotem";
-import { cartoesFaltantes } from "@/lib/cartoesHomepage";
+import {
+  cartoesFaltantes,
+  sincronizarCartoesComMenu,
+} from "@/lib/cartoesHomepage";
 import { GerenciadorNoticiasModal } from "./GerenciadorNoticiasModal";
 import { GerenciadorVagasModal } from "./GerenciadorVagasModal";
 
@@ -85,15 +88,20 @@ export function EditorPuck({ slug, dadosIniciais }: EditorPuckProps) {
       .then((itens) => {
         if (!ativo) return;
 
-        const novos = cartoesFaltantes(salvo.conteudo, itens);
+        // cartões que já existem acompanham o nome atual da página, e as páginas sem cartão ganham um
+        const sincronizados = sincronizarCartoesComMenu(salvo.conteudo, itens);
+        const novos = cartoesFaltantes(sincronizados.conteudo, itens);
         setDadosPuck(
-          paraDadosPuck({ ...salvo, conteudo: [...salvo.conteudo, ...novos] }),
+          paraDadosPuck({
+            ...salvo,
+            conteudo: [...sincronizados.conteudo, ...novos],
+          }),
         );
 
-        if (novos.length > 0) {
+        if (novos.length > 0 || sincronizados.mudou) {
           setAlterado(true);
           toast.info(
-            `${novos.length} ${novos.length === 1 ? "cartão foi adicionado" : "cartões foram adicionados"} à lista (páginas que ainda não tinham cartão). Clique em "Salvar alterações" para manter`,
+            'Os cartões foram atualizados com as páginas cadastradas (nomes e páginas novas). Clique em "Salvar alterações" para manter',
             { duration: 8000 },
           );
         }

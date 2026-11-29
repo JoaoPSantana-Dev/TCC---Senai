@@ -87,21 +87,37 @@ export function montarItensMenu(
   );
 }
 
-// funciona no servidor e no navegador
-// se a API estiver fora do ar, sobram só as rotas fixas
+// lista completa de páginas do banco, sem filtrar por quem está vendo
+// devolve null se a API estiver fora do ar
+export async function buscarPaginasResumo(): Promise<PaginaResumo[] | null> {
+  try {
+    const resposta = await fetch(`${apiUrl}/paginas`, { cache: "no-store" });
+    if (!resposta.ok) return null;
+
+    const dados = await resposta.json();
+    return Array.isArray(dados) ? dados : null;
+  } catch {
+    return null;
+  }
+}
+
+// itens do menu a partir das páginas já buscadas
+// se a API estiver fora do ar então paginas = null, sobram só as rotas fixas
 // as páginas do banco também não abririam sem a API
+export function itensDoMenu(
+  paginas: PaginaResumo[] | null,
+  administrador = false,
+): ItemMenu[] {
+  return paginas
+    ? montarItensMenu(paginas, administrador)
+    : itensReserva(administrador);
+}
+
+// funciona no servidor e no navegador
 export async function buscarItensMenu(
   administrador = false,
 ): Promise<ItemMenu[]> {
-  try {
-    const resposta = await fetch(`${apiUrl}/paginas`, { cache: "no-store" });
-    if (!resposta.ok) return itensReserva(administrador);
-
-    const dados = await resposta.json();
-    return montarItensMenu(Array.isArray(dados) ? dados : [], administrador);
-  } catch {
-    return itensReserva(administrador);
-  }
+  return itensDoMenu(await buscarPaginasResumo(), administrador);
 }
 
 export async function buscarItensMenuNoNavegador(): Promise<ItemMenu[]> {
