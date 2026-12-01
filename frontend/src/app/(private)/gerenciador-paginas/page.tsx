@@ -5,7 +5,7 @@ import { alerta } from "@/lib/alerta";
 import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import { HeaderPrivate } from "@/components/shared/HeaderPrivate";
-import { apiUrl, mensagemDeErro, type PaginaResumo } from "@/lib/paginas";
+import { mensagemDeErro, type PaginaResumo } from "@/lib/paginas";
 
 export default function Paginas() {
   const [paginas, setPaginas] = useState<PaginaResumo[]>([]);
@@ -18,7 +18,7 @@ export default function Paginas() {
     setErroAoCarregar(false);
 
     try {
-      const resposta = await fetch(`${apiUrl}/paginas`, {
+      const resposta = await fetch("/api/admin-paginas", {
         cache: "no-store",
       });
 
@@ -60,7 +60,7 @@ export default function Paginas() {
     setExcluindoId(pagina.idPaginas);
 
     try {
-      const resposta = await fetch(`${apiUrl}/paginas/${pagina.idPaginas}`, {
+      const resposta = await fetch(`/api/admin-paginas/${pagina.idPaginas}`, {
         method: "DELETE",
       });
 

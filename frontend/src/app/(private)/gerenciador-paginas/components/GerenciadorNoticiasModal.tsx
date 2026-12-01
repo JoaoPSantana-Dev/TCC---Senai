@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ChangeEvent, type DragEvent } from "react";
 import { toast } from "sonner";
+import { capitalizarPrimeira } from "@/lib/capitalizar";
 import { alerta } from "@/lib/alerta";
 import { mensagemDoBackend } from "@/lib/autenticacao";
 import {
@@ -237,7 +238,7 @@ function FormularioNoticia({ noticia, aoSalvar, aoCancelar }: FormularioProps) {
   async function enviar() {
     if (salvando) return;
 
-    const tituloLimpo = titulo.trim();
+    const tituloLimpo = capitalizarPrimeira(titulo.trim());
     const semTitulo = !tituloLimpo;
     const semImagem = !noticia && !arquivo; // ao editar, a imagem atual vale
     const tituloLongo = tituloLimpo.length > tituloMaximoNoticia;
@@ -290,7 +291,7 @@ function FormularioNoticia({ noticia, aoSalvar, aoCancelar }: FormularioProps) {
         <input
           id={idTitulo}
           value={titulo}
-          onChange={(e) => setTitulo(e.target.value)}
+          onChange={(e) => setTitulo(capitalizarPrimeira(e.target.value))}
           onKeyDown={(e) => {
             // enter dentro do título salva
             if (e.key === "Enter") {

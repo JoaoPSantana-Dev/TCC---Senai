@@ -115,7 +115,7 @@ export function CartaoVaga({
           </span>
         </span>
 
-        <span className="hidden max-w-60 shrink-0 flex-col items-end gap-2 text-right sm:flex">
+        <span className="hidden max-w-80 shrink-0 flex-col items-end gap-2 text-right sm:flex">
           {lateral}
         </span>
 

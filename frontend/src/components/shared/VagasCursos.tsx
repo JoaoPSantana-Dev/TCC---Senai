@@ -14,7 +14,6 @@ const config: ConfigPainel = {
   detalhes: [
     { rotulo: "Descrição", campo: "descricao" },
     { rotulo: "Requisitos", campo: "requisitos" },
-    { rotulo: "Contato", campo: "contato" },
   ],
   nomeSingular: "curso",
   nomePlural: "cursos",
