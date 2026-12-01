@@ -100,6 +100,14 @@ async function main() {
       idSala: getSalaId('B18'),
     },
     {
+      nomeCurso: 'TDS-03',
+      professor: 'osvaldo',
+      materia: 'ppdm',
+      turno: 'tarde',
+      dia: 'segunda',
+      idSala: getSalaId('B10'),
+    },
+    {
       nomeCurso: 'seila-123',
       professor: 'ronaldo',
       materia: 'computaria rs',

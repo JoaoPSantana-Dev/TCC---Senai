@@ -3,6 +3,7 @@
 import { Titulo } from "@/components/shared/TituloTotem";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import { set } from "zod";
 
 interface HorarioAulaAPI {
   idHorariosAula: number;
@@ -85,7 +86,7 @@ const LAYOUT_SALAS = {
   ]
 }
 
-export function Mapa() {
+export function Mapa({salaInicial}:{salaInicial?: string}) {
   const [salaBackend, setSalaBackend] = useState<Record<string, SalaAPI>>({});
   const [salaSelecionada, setSalaSelecionada] = useState<SalaAPI | null>(null);
 
@@ -96,6 +97,11 @@ export function Mapa() {
         mapa[normalizar(sala.nomeSala)] = sala
       });
       setSalaBackend(mapa)
+
+      if (salaInicial){
+        const alvo = data.find((s)=>String(s.idSala)=== salaInicial)
+        if (alvo) setSalaSelecionada(alvo)
+      }
     };
 
     if (USAR_DADOS_MOCK) {
@@ -111,7 +117,7 @@ export function Mapa() {
         .then((data: SalaAPI[]) => processarDados(data))
         .catch(() => toast.error('Erro ao carregar mapa'))
     }
-  }, []);
+  },[salaInicial]);
 
   const renderBloco = (item: {
     idPosicao: string;
@@ -175,7 +181,7 @@ export function Mapa() {
               onClick={(e) => e.stopPropagation()}
             >
               <h2 className="text-2xl font-bold text-zinc-800 mb-4">{salaSelecionada.nomeSala}</h2>
-              <div className="w-full flex justify-center items-center bg-zinc-50 border rounded-lg p-2 min-h-[300px]">
+              <div className="w-full flex justify-center items-center bg-zinc-50 border rounded-lg p-2 min-h-75">
                 {salaSelecionada.imagem ? (
                   <img
                     src={salaSelecionada.imagem}

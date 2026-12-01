@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { alerta } from "@/lib/alerta";
 import { apiUrl } from "@/lib/paginas";
+import Link from "next/link";
 
 const textoPadraoBotao = "Escolha sua Turma";
 const textoPadrao = "Selecione uma turma";
@@ -86,7 +87,7 @@ function agruparPorDia(horarios: HorarioAula[], chaveTurma: string | null) {
     aulas: [...aulas].sort(
       (a, b) =>
         posicao(a.turno ?? "", ordemTurnos) -
-          posicao(b.turno ?? "", ordemTurnos) ||
+        posicao(b.turno ?? "", ordemTurnos) ||
         (a.turno ?? "").localeCompare(b.turno ?? "", "pt-BR"),
     ),
   })).sort(
@@ -206,11 +207,10 @@ export function FiltroTurmas() {
               type="button"
               onClick={() => escolher(chave)}
               aria-pressed={turmaSelecionada === chave}
-              className={`${chipBase} ${
-                turmaSelecionada === chave
-                  ? "bg-zinc-800 text-white"
-                  : "bg-white text-zinc-700 shadow-sm"
-              }`}
+              className={`${chipBase} ${turmaSelecionada === chave
+                ? "bg-zinc-800 text-white"
+                : "bg-white text-zinc-700 shadow-sm"
+                }`}
             >
               {nome}
             </button>
@@ -246,17 +246,26 @@ export function FiltroTurmas() {
                       return (
                         <li
                           key={aula.idHorariosAula}
-                          className="flex flex-col gap-1 rounded-2xl bg-[#f9f9f9] px-5 py-3 text-base lg:text-lg text-zinc-600 shadow-sm"
+                          className="flex items-center justify-between gap-4 rounded-2xl bg-[#f9f9f9] px-5 py-3 text-base lg:text-lg text-zinc-600 shadow-sm"
                         >
-                          <div className="font-semibold text-zinc-800">
-                            {materia} ·{" "}
-                            <span className="font-normal text-zinc-600">
-                              Professor: {professor}
-                            </span>
+                          <div className="flex flex-col gap-1">
+                            <div className="font-semibold text-zinc-800">
+                              {materia} ·{" "}
+                              <span className="font-normal text-zinc-600">
+                                Professor: {professor}
+                              </span>
+                            </div>
+                            <div>
+                              <b>{aula.turno}:</b> {descricaoSala(aula.sala)}
+                            </div>
                           </div>
-                          <div>
-                            <b>{aula.turno}:</b> {descricaoSala(aula.sala)}
-                          </div>
+                          {aula.sala &&(
+                            <Link 
+                            href={`/mapa?sala=${aula.sala.idSala}`} 
+                            className="shrink-0 rounded-full bg-zinc-800 px-5 py-2 text-base font-semibold text-white shadow-md transition-all active:scale-95 select-none">
+                              Olhar sala
+                            </Link>
+                          )}
                         </li>
                       );
                     })}
