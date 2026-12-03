@@ -64,7 +64,7 @@ export function CartaoMenu({
           <IconeDoSistema size={48} />
         )}
       </span>
-      <h2 className="text-lg font-semibold leading-snug">{titulo}</h2>
+      <h2 className="text-lg font-semibold leading-snug ml-2">{titulo}</h2>
     </Link>
   );
 }

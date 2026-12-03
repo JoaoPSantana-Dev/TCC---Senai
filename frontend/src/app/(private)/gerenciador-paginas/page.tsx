@@ -88,7 +88,7 @@ export default function Paginas() {
       <HeaderPrivate />
 
       <main className="flex justify-center w-full">
-        <section className="bg-white w-full max-w-3xl p-6 rounded-xl shadow-sm">
+        <section className="bg-white w-full max-w-3xl p-6 lg:rounded-xl shadow-sm">
           <div className="flex items-center justify-between pb-4 mb-8 border-b-2 border-zinc-300">
             <h1 className="text-2xl font-semibold">Gerenciar páginas</h1>
 

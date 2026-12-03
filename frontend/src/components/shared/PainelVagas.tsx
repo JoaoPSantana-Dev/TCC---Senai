@@ -154,7 +154,7 @@ export function PainelVagas({ config }: { config: ConfigPainel }) {
   }
 
   return (
-    <div className="flex mx-auto w-full max-w-4xl flex-col gap-4 px-4 pb-8">
+    <div className="flex mx-auto w-full max-w-4xl flex-col gap-2 px-0 lg:px-4 pb-8">
       <div className="flex flex-col gap-3">
         <div className="relative">
           <label htmlFor={`busca-${config.caminho}`} className="sr-only">
