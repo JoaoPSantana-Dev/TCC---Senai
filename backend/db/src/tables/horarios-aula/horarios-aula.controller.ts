@@ -48,11 +48,13 @@ export class HorariosAulaController {
   }
 
   @Post()
+  @UseGuards(JwtAuthGuard, AdministradorGuard)
   criarHorarioAula(@Body() createHorarioAulaDto: CreateHorarioAulaDto) {
     return this.horariosAulaService.criarHorarioAula(createHorarioAulaDto);
   }
 
   @Post('lote')
+  @UseGuards(JwtAuthGuard, AdministradorGuard)
   criarVariosHorariosAula(
     @Body() createHorarioAulaDto: CreateHorarioAulaDto[],
   ) {
@@ -84,11 +86,13 @@ export class HorariosAulaController {
   }
 
   @Delete(':id')
+  @UseGuards(JwtAuthGuard, AdministradorGuard)
   apagarAula(@Param('id', ParseIntPipe) id: number) {
     return this.horariosAulaService.apagarAula(id);
   }
 
   @Patch(':id')
+  @UseGuards(JwtAuthGuard, AdministradorGuard)
   updateAula(
     @Param('id', ParseIntPipe) id: number,
     @Body() updateAulaDto: UpdateHorarioAulaDto,
