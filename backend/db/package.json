@@ -37,6 +37,7 @@
     "bcryptjs": "^2.4.3",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.15.1",
+    "exceljs": "^4.4.0",
     "mariadb": "^3.5.3",
     "nest": "^0.1.6",
     "nestjs": "^0.0.1",
