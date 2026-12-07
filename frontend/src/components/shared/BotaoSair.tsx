@@ -18,7 +18,7 @@ export function BotaoSair({
   async function sair() {
     await fetch("/api/auth/logout", { method: "POST" });
     limparUsuarioLogado();
-    router.push("/login");
+    router.push("/homepage");
     router.refresh();
   }
 
