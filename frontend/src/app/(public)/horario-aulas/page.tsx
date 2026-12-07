@@ -1,21 +1,21 @@
 import { EstruturaTotem } from "@/components/shared/EstruturaTotem";
 import { Titulo } from "@/components/shared/TituloTotem";
-import Link from "next/link";
-import { FiltroTurmas } from "./components/FiltroTurmas";
+import { ehAdministrador } from "@/lib/sessao";
+import { HorariosAula } from "./components/HorariosAula";
+import { PainelAdminHorarios } from "./components/PainelAdminHorarios";
 
-export default function HorariosAula() {
+// tela de horário das aulas das turmas
+// o painel de importar/editar só é montado para administrador
+// a rota /api/horarios-aula e o backend também conferem, essa é só a camada da tela
+export default async function HorarioAulas() {
+  const administrador = await ehAdministrador();
+
   return (
     <EstruturaTotem mostrarNoticias={false}>
-      <Titulo texto="Horarios de Aulas">
-        <FiltroTurmas />
-        <div className="w-50 p-4 my-2 bg-[#f9f9f9] rounded-full lg:rounded-full shadow-md flex items-center justify-center">
-          <Link
-            href={"/mapa"}
-            className={`text-center text-xl font-semibold my-2`}
-          >
-            {" "}
-            Olhar sala
-          </Link>
+      <Titulo texto="Horário das aulas">
+        <div className="flex w-full max-w-7xl flex-col gap-8 px-4 pb-12">
+          <HorariosAula />
+          {administrador && <PainelAdminHorarios />}
         </div>
       </Titulo>
     </EstruturaTotem>
