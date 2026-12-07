@@ -2,6 +2,7 @@ import { CreateSalaDto } from '../dto/create-sala.dto';
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
 import { UpdateSalaDto } from '../dto/update-sala.dto';
+import { equals } from 'class-validator';
 
 @Injectable()
 export class SalasService {
@@ -47,10 +48,11 @@ export class SalasService {
   }
 
   async getMapaSalas(filtro?: { bloco?: string; andar?: string; turma?: string }) {
-    // Bloqueia retorno caso nenhum filtro tenha sido escolhido na página HorariosAula
     if (!filtro?.bloco && !filtro?.andar && !filtro?.turma) {
       return [];
-    }
+    };
+
+    const turmaNormalizada = filtro.turma?.trim().toUpperCase();
 
     const salas = await this.prisma.sala.findMany({
       where: {
@@ -58,21 +60,44 @@ export class SalasService {
         ...(filtro.andar ? { andar: filtro.andar } : {}),
       },
       include: {
-        horarios: filtro.turma
-          ? { where: { nomeCurso: { equals: filtro.turma } } }
+        horarios: turmaNormalizada
+          ? { where: { turma: { equals: turmaNormalizada } } }
           : true,
       },
     });
 
-    return salas.map((sala) => ({
-      idSala: sala.idSala,
-      nomeSala: sala.nomeSala,
-      titulo: sala.titulo, // remova se não adicionou a coluna titulo
-      bloco: sala.bloco,
-      andar: sala.andar,
-      imagem: sala.imagem,
-      horarios: sala.horarios,
-      destaque: Boolean(sala.horarios && sala.horarios.length > 0),
-    }));
+    // Busca também hórarios importados via planilha onde salaNome bate com nomeSala
+    const aulasPorNomeSala = turmaNormalizada
+      ? await this.prisma.horarioAula.findMany({
+        where: {
+          turma: turmaNormalizada,
+          salaNome: { not: null },
+        },
+      })
+    : [];
+
+    return salas.map((sala) => {
+      const aulasPorTexto = aulasPorNomeSala.filter(
+        (a) => a.salaNome?.trim().toUpperCase() === sala.nomeSala.trim().toUpperCase(),
+      );
+
+      const todosHorarios = [
+        ...sala.horarios,
+        ...aulasPorTexto.filter(
+          (a) => !sala.horarios.some((h) => h.idHorariosAula === a.idHorariosAula),
+        ),
+      ];
+
+      return {
+        idSala: sala.idSala,
+        nomeSala: sala.nomeSala,
+        titulo: sala.titulo,
+        bloco: sala.bloco,
+        andar: sala.andar,
+        imagem: sala.imagem,
+        horarios: sala.horarios,
+        destaque: todosHorarios.length > 0,
+      };
+    });
   }
 }

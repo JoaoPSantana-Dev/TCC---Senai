@@ -1,0 +1,245 @@
+export interface CelulaGrid {
+  idPosicao: string;
+  nome: string;
+  subtitulo?: string;
+  colSpan?: number;
+}
+
+export interface PlantaGrid {
+  chave: string;
+  bloco: string;
+  andar: string;
+  tituloPlanta: string;
+  superior: CelulaGrid[];
+  inferior: CelulaGrid[];
+}
+
+export const PLANTAS_GRID: PlantaGrid[] = [
+  {
+    chave: "bloco-a-terreo",
+    bloco: "Bloco A",
+    andar: "Térreo",
+    tituloPlanta: "Bloco A — Térreo (Convivência e Serviços)",
+    superior: [
+      { idPosicao: "at_s1", nome: "IST GESTÃO DE PROJETOS", colSpan: 2 },
+      { idPosicao: "at_s2", nome: "COPA" },
+      { idPosicao: "at_s3", nome: "RECEBIMENTO" },
+      { idPosicao: "at_s4", nome: "DESPENSA" },
+      { idPosicao: "at_s5", nome: "COZINHA" },
+      { idPosicao: "at_s6", nome: "09A", subtitulo: "Pavilhão Social", colSpan: 2 },
+    ],
+    inferior: [
+      { idPosicao: "at_i1", nome: "SALA LIMPADORA" },
+      { idPosicao: "at_i2", nome: "VESTIÁRIO FEMININO" },
+      { idPosicao: "at_i3", nome: "VESTIÁRIO MASCULINO" },
+      { idPosicao: "at_i4", nome: "ZELADORIA MANUTENÇÃO" },
+      { idPosicao: "at_i5", nome: "ALMOXARIFADO", colSpan: 2 },
+      { idPosicao: "at_i6", nome: "REFEITÓRIO FUNCIONÁRIO", colSpan: 2 },
+    ],
+  },
+  {
+    chave: "bloco-a-1",
+    bloco: "Bloco A",
+    andar: "1º Andar",
+    tituloPlanta: "Bloco A — 1º Andar (Salas de Aula e Coordenação)",
+    superior: [
+      { idPosicao: "a1_s1", nome: "APOIO PEDAGÓGICO" },
+      { idPosicao: "a1_s2", nome: "COORD. ESTÁGIO" },
+      { idPosicao: "a1_s3", nome: "A-16", subtitulo: "Coord. Pedagógica" },
+      { idPosicao: "a1_s4", nome: "ANALISTA QVT" },
+      { idPosicao: "a1_s5", nome: "SALA DE REUNIÃO" },
+      { idPosicao: "a1_s6", nome: "A-06", subtitulo: "Sala de Aula" },
+      { idPosicao: "a1_s7", nome: "A-04", subtitulo: "Sala de Aula" },
+      { idPosicao: "a1_s8", nome: "A-02", subtitulo: "Lab. Informática" },
+      { idPosicao: "a1_s9", nome: "ARQUIVO INATIVO" },
+    ],
+    inferior: [
+      { idPosicao: "a1_i1", nome: "A-11", subtitulo: "Sala de Aula", colSpan: 2 },
+      { idPosicao: "a1_i2", nome: "A-09", subtitulo: "Depósito AAPM" },
+      { idPosicao: "a1_i3", nome: "A-07", subtitulo: "Sala de Português", colSpan: 2 },
+      { idPosicao: "a1_i4", nome: "A-05", subtitulo: "Sala de Aula" },
+      { idPosicao: "a1_i5", nome: "A-03", subtitulo: "Sala de Aula" },
+      { idPosicao: "a1_i6", nome: "A-01", subtitulo: "Audiovisual", colSpan: 2 },
+    ],
+  },
+  {
+    chave: "bloco-a-2",
+    bloco: "Bloco A",
+    andar: "2º Andar",
+    tituloPlanta: "Bloco A — 2º Andar (Salas de Aula e Biblioteca)",
+    superior: [
+      { idPosicao: "a2_s1", nome: "A-32", subtitulo: "Sala de Aula" },
+      { idPosicao: "a2_s2", nome: "A-30", subtitulo: "Sala de Aula" },
+      { idPosicao: "a2_s3", nome: "A-28", subtitulo: "Sala de Aula" },
+      { idPosicao: "a2_s4", nome: "A-26", subtitulo: "Gabinete Docente" },
+      { idPosicao: "a2_s5", nome: "A-20", subtitulo: "Biblioteca", colSpan: 2 },
+      { idPosicao: "a2_s6", nome: "A-20C", subtitulo: "Trabalho" },
+      { idPosicao: "a2_s7", nome: "A-20B", subtitulo: "Vídeos" },
+      { idPosicao: "a2_s8", nome: "A-20A", subtitulo: "Estudos" },
+    ],
+    inferior: [
+      { idPosicao: "a2_i1", nome: "A-25", subtitulo: "Treinamento EAD", colSpan: 2 },
+      { idPosicao: "a2_i2", nome: "A-23", subtitulo: "Sala de Aula" },
+      { idPosicao: "a2_i3", nome: "A-21", subtitulo: "Sala de Aula" },
+      { idPosicao: "a2_i4", nome: "A-19", subtitulo: "Sala de Aula" },
+      { idPosicao: "a2_i5", nome: "A-17", subtitulo: "Sala de Aula" },
+      { idPosicao: "a2_i6", nome: "A-15", subtitulo: "Matemática" },
+      { idPosicao: "a2_i7", nome: "A-13", subtitulo: "Desenho", colSpan: 2 },
+    ],
+  },
+  {
+    chave: "bloco-b-terreo-oeste",
+    bloco: "Bloco B",
+    andar: "Térreo (Oeste)",
+    tituloPlanta: "Bloco B — Térreo Oeste (Automação e Mecânica Veicular)",
+    superior: [
+      { idPosicao: "bto_s1", nome: "37B", subtitulo: "Automação" },
+      { idPosicao: "bto_s2", nome: "35B", subtitulo: "Lab. Automação" },
+      { idPosicao: "bto_s3", nome: "33B", subtitulo: "Sala Treinamento" },
+      { idPosicao: "bto_s4", nome: "31B" },
+      { idPosicao: "bto_s5", nome: "29B", subtitulo: "Espaço Volvocars", colSpan: 2 },
+      { idPosicao: "bto_s6", nome: "27B", subtitulo: "Mecânica Veicular" },
+    ],
+    inferior: [
+      { idPosicao: "bto_i1", nome: "32B", subtitulo: "Sala Reunião" },
+      { idPosicao: "bto_i2", nome: "30B", subtitulo: "Sala Reunião" },
+      { idPosicao: "bto_i3", nome: "26B", subtitulo: "IST Projetos" },
+      { idPosicao: "bto_i4", nome: "24B", subtitulo: "Construção Veicular", colSpan: 2 },
+      { idPosicao: "bto_i5", nome: "22B", subtitulo: "Tec. Alinhamento" },
+      { idPosicao: "bto_i6", nome: "20B", subtitulo: "Suspensão e Freios" },
+    ],
+  },
+  {
+    chave: "bloco-b-terreo-leste",
+    bloco: "Bloco B",
+    andar: "Térreo (Leste)",
+    tituloPlanta: "Bloco B — Térreo Leste (Motores e Estética Automotiva)",
+    superior: [
+      { idPosicao: "btl_s1", nome: "21B", subtitulo: "Mec. Veicular" },
+      { idPosicao: "btl_s2", nome: "19B", subtitulo: "Transmissão" },
+      { idPosicao: "btl_s3", nome: "17B", subtitulo: "Atendimento" },
+      { idPosicao: "btl_s4", nome: "15B", subtitulo: "Lab. Combustível" },
+      { idPosicao: "btl_s5", nome: "13B", subtitulo: "Sala Docentes" },
+      { idPosicao: "btl_s6", nome: "11B", subtitulo: "Estética Automotiva" },
+      { idPosicao: "btl_s7", nome: "09B", subtitulo: "Plano Aspirante" },
+      { idPosicao: "btl_s8", nome: "CABINE DE PINTURA" },
+    ],
+    inferior: [
+      { idPosicao: "btl_i1", nome: "16B", subtitulo: "Eletricidade Auto", colSpan: 2 },
+      { idPosicao: "btl_i2", nome: "14B", subtitulo: "Injeção Eletrônica" },
+      { idPosicao: "btl_i3", nome: "12B", subtitulo: "Elétrica Embarcada" },
+      { idPosicao: "btl_i4", nome: "10B", subtitulo: "Motor Ciclo Otto", colSpan: 2 },
+      { idPosicao: "btl_i5", nome: "08B", subtitulo: "Tec. Motor Diesel", colSpan: 2 },
+    ],
+  },
+  {
+    chave: "bloco-b-1",
+    bloco: "Bloco B",
+    andar: "1º Andar",
+    tituloPlanta: "Bloco B — 1º Andar",
+    superior: [
+      { idPosicao: "b1_s1", nome: "B18" },
+      { idPosicao: "b1_s2", nome: "B16" },
+      { idPosicao: "b1_s3", nome: "COORDENAÇÃO" },
+      { idPosicao: "b1_s4", nome: "B12" },
+      { idPosicao: "b1_s5", nome: "B10" },
+      { idPosicao: "b1_s6", nome: "B6" },
+      { idPosicao: "b1_s7", nome: "B4" },
+      { idPosicao: "b1_s8", nome: "B2" },
+    ],
+    inferior: [
+      { idPosicao: "b1_i1", nome: "BANHEIRO F" },
+      { idPosicao: "b1_i2", nome: "B15" },
+      { idPosicao: "b1_i3", nome: "B13" },
+      { idPosicao: "b1_i4", nome: "B11" },
+      { idPosicao: "b1_i5", nome: "B09" },
+      { idPosicao: "b1_i6", nome: "B05" },
+      { idPosicao: "b1_i7", nome: "B03" },
+      { idPosicao: "b1_i8", nome: "B01" },
+    ],
+  },
+  {
+    chave: "bloco-c-terreo",
+    bloco: "Bloco C",
+    andar: "Térreo",
+    tituloPlanta: "Bloco C — Térreo (Usinagem, CNC e Metrologia)",
+    superior: [
+      { idPosicao: "ct_s1", nome: "08C", subtitulo: "Cabine Secundária" },
+      { idPosicao: "ct_s2", nome: "06C", subtitulo: "Oficina Ferramentaria", colSpan: 4 },
+      { idPosicao: "ct_s3", nome: "04C", subtitulo: "Usinagem Convencional", colSpan: 2 },
+    ],
+    inferior: [
+      { idPosicao: "ct_i1", nome: "DEPÓSITO" },
+      { idPosicao: "ct_i2", nome: "37C", subtitulo: "Sala Informática" },
+      { idPosicao: "ct_i3", nome: "35C", subtitulo: "Sala Informática" },
+      { idPosicao: "ct_i4", nome: "33C", subtitulo: "Sala Metrologia" },
+      { idPosicao: "ct_i5", nome: "29C", subtitulo: "Sala dos Docentes" },
+      { idPosicao: "ct_i6", nome: "19C", subtitulo: "Oficina Máquinas CNC", colSpan: 2 },
+    ],
+  },
+  {
+    chave: "bloco-c-oficinas",
+    bloco: "Bloco C",
+    andar: "Oficinas / Metalurgia",
+    tituloPlanta: "Bloco C — Ala de Manutenção Mecânica e Soldagem",
+    superior: [
+      { idPosicao: "co_s1", nome: "04C", subtitulo: "Usinagem Convencional", colSpan: 2 },
+      { idPosicao: "co_s2", nome: "02C", subtitulo: "Manutenção Mecânica", colSpan: 3 },
+      { idPosicao: "co_s3", nome: "SOLDAGEM", subtitulo: "Oficina de Soldagem" },
+    ],
+    inferior: [
+      { idPosicao: "co_i1", nome: "19C", subtitulo: "Oficina Máquinas CNC", colSpan: 2 },
+      { idPosicao: "co_i2", nome: "05C", subtitulo: "Lab. Manutenção Mec." },
+      { idPosicao: "co_i3", nome: "03C", subtitulo: "Ensaios Mecânicos" },
+      { idPosicao: "co_i4", nome: "01C", subtitulo: "Lab. Metalografia", colSpan: 2 },
+    ],
+  },
+  {
+    chave: "bloco-c-1",
+    bloco: "Bloco C",
+    andar: "1º Andar",
+    tituloPlanta: "Bloco C — 1º Andar (Elétrica, Comandos e Robótica)",
+    superior: [
+      { idPosicao: "c1_s1", nome: "C-28-B", subtitulo: "Instalações Elétricas I", colSpan: 2 },
+      { idPosicao: "c1_s2", nome: "C-26", subtitulo: "Máquinas Elétricas II" },
+      { idPosicao: "c1_s3", nome: "C-24", subtitulo: "Máquinas Elétricas I" },
+      { idPosicao: "c1_s4", nome: "C-22", subtitulo: "Comandos II" },
+      { idPosicao: "c1_s5", nome: "C-20", subtitulo: "Comandos I" },
+      { idPosicao: "c1_s6", nome: "C-18", subtitulo: "Eletrônica Potência" },
+      { idPosicao: "c1_s7", nome: "C-16", subtitulo: "Robótica e Logística" },
+    ],
+    inferior: [
+      { idPosicao: "c1_i1", nome: "C-28-A", subtitulo: "Instalações Elétricas II", colSpan: 2 },
+      { idPosicao: "c1_i2", nome: "C-39", subtitulo: "Eletrônica Analógica II" },
+      { idPosicao: "c1_i3", nome: "C-37", subtitulo: "Depósito" },
+      { idPosicao: "c1_i4", nome: "C-35", subtitulo: "Eletrônica Analógica I" },
+      { idPosicao: "c1_i5", nome: "C-29 / C-31", subtitulo: "Instrutor / Prep. Aula" },
+      { idPosicao: "c1_i6", nome: "C-25", subtitulo: "Lab. CLP" },
+      { idPosicao: "c1_i7", nome: "C-23", subtitulo: "Lab. Projetos" },
+    ],
+  },
+  {
+    chave: "bloco-c-2",
+    bloco: "Bloco C",
+    andar: "2º Andar",
+    tituloPlanta: "Bloco C — 2º Andar (Automação, Redes e Hidráulica)",
+    superior: [
+      { idPosicao: "c2_s1", nome: "C-14", subtitulo: "Eletropneumática", colSpan: 2 },
+      { idPosicao: "c2_s2", nome: "C-12", subtitulo: "Redes Industriais" },
+      { idPosicao: "c2_s3", nome: "C-10", subtitulo: "Plantas Processo" },
+      { idPosicao: "c2_s4", nome: "C-08", subtitulo: "Processos Contínuos", colSpan: 2 },
+      { idPosicao: "c2_s5", nome: "C-06", subtitulo: "Lab. CAD" },
+      { idPosicao: "c2_s6", nome: "C-04", subtitulo: "Depósito" },
+      { idPosicao: "c2_s7", nome: "C-02", subtitulo: "Lab. Hidráulica" },
+    ],
+    inferior: [
+      { idPosicao: "c2_i1", nome: "C-21", subtitulo: "Automação Hidráulica", colSpan: 2 },
+      { idPosicao: "c2_i2", nome: "C-19", subtitulo: "Automação Manufatura", colSpan: 2 },
+      { idPosicao: "c2_i3", nome: "C-15 / C-17", subtitulo: "Secretaria / Coord." },
+      { idPosicao: "c2_i4", nome: "C-07 / C-09", subtitulo: "Estudo / Estágios" },
+      { idPosicao: "c2_i5", nome: "C-05", subtitulo: "Eletropneumática", colSpan: 2 },
+      { idPosicao: "c2_i6", nome: "C-03", subtitulo: "Lab. Informática" },
+      { idPosicao: "c2_i7", nome: "C-01", subtitulo: "Lab. Pneumática" },
+    ],
+  },
+];
