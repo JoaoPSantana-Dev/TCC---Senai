@@ -62,8 +62,6 @@ export default function Biblioteca() {
             />
           </div>
 
-          <BibliotecaStatus />
-
           <h1 className="text-xl font-semibold text-zinc-800 mt-8 mb-4">
             Serviços Ofertados
           </h1>
