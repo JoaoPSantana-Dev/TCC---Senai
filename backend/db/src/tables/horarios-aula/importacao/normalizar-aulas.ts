@@ -1,6 +1,8 @@
 // transforma as linhas cruas da planilha em aulas validadas e padronizadas.
 // arquivo sem dependências do Nest/Prisma, para ser fácil de testar.
 
+import { ladoDaTurma, ladosSeCruzam, turmaBase } from './turma.util';
+
 export type Celula = string | number | Date | null;
 
 export interface LinhaPlanilha {
@@ -225,9 +227,11 @@ interface Item {
 }
 
 // pares de aulas que se sobrepõem dentro do mesmo grupo, mesma turma+dia, mesmo professor+dia...
+// com "conflita", só conta o par que também passa nessa regra, exemplo: lado A e lado B não se atrapalham
 function sobreposicoes(
   itens: Item[],
   chave: (item: Item) => string | null,
+  conflita?: (a: Item, b: Item) => boolean,
 ): [Item, Item][] {
   const grupos = new Map<string, Item[]>();
   for (const item of itens) {
@@ -241,6 +245,22 @@ function sobreposicoes(
   const pares: [Item, Item][] = [];
   for (const grupo of grupos.values()) {
     grupo.sort((a, b) => a.aula.horaInicio.localeCompare(b.aula.horaInicio));
+
+    if (conflita) {
+      // ordenado pelo início, então duas aulas se sobrepõem se a segunda começa antes de a primeira acabar
+      for (let i = 0; i < grupo.length; i++) {
+        for (let j = i + 1; j < grupo.length; j++) {
+          if (
+            grupo[j].aula.horaInicio < grupo[i].aula.horaFim &&
+            conflita(grupo[i], grupo[j])
+          ) {
+            pares.push([grupo[i], grupo[j]]);
+          }
+        }
+      }
+      continue;
+    }
+
     let anterior = grupo[0];
     for (const atual of grupo.slice(1)) {
       if (atual.aula.horaInicio < anterior.aula.horaFim) {
@@ -383,14 +403,18 @@ export function normalizarAulas(abas: AbaPlanilha[]): ResultadoNormalizacao {
     `${i.aula.horaInicio}–${i.aula.horaFim} ${i.aula.disciplina}`;
 
   // a mesma turma não pode ter duas aulas ao mesmo tempo
+  // "TDS-03", "TDS-03 (A)" e "TDS-03 (B)" são a mesma turma, e o lado A e o lado B
+  // podem ter aulas diferentes no mesmo horário porque a turma está dividida
   for (const [a, b] of sobreposicoes(
     itens,
-    (i) => `${i.aula.turma}|${i.aula.diaSemana}`,
+    (i) => `${turmaBase(i.aula.turma)}|${i.aula.diaSemana}`,
+    (a, b) =>
+      ladosSeCruzam(ladoDaTurma(a.aula.turma), ladoDaTurma(b.aula.turma)),
   )) {
     erros.push({
       ...b.origem,
       coluna: 'Início',
-      mensagem: `Aula da turma ${b.aula.turma} se sobrepõe à ${onde(a, b)} (${resumo(a)})`,
+      mensagem: `Aula da turma ${b.aula.turma} se sobrepõe à ${onde(a, b)} (${a.aula.turma}, ${resumo(a)})`,
     });
   }
 
@@ -404,7 +428,7 @@ export function normalizarAulas(abas: AbaPlanilha[]): ResultadoNormalizacao {
       const v = valor(i);
       return v ? `${v.toLowerCase()}|${i.aula.diaSemana}` : null;
     })) {
-      if (a.aula.turma === b.aula.turma) continue;
+      if (turmaBase(a.aula.turma) === turmaBase(b.aula.turma)) continue;
       avisos.push({
         ...b.origem,
         coluna,
