@@ -112,14 +112,21 @@ model Sala {
 }
 
 model HorarioAula {
-  idHorariosAula Int     @id @default(autoincrement()) @map("id_horarios_aula")
-  nomeCurso      String
-  professor      String
-  materia        String
+  idHorariosAula Int      @id @default(autoincrement()) @map("id_horarios_aula")
+  turma          String
+  diaSemana      Int      @map("dia_semana") // 1 = segunda ... 7 = domingo
+  horaInicio     String   @map("hora_inicio") @db.VarChar(5) // "HH:MM"
+  horaFim        String   @map("hora_fim") @db.VarChar(5) // "HH:MM"
   turno          String
-  dia            String
-  idSala         Int     @map("id_sala")
-  sala           Sala   @relation(fields: [idSala], references: [idSala])
+  disciplina     String
+  professor      String?
+  salaNome       String?  @map("sala_nome") @db.VarChar(100) // sala como veio na planilha
+  criadaEm       DateTime @default(now()) @map("criada_em")
 
+  // ligação opcional com o cadastro de salas
+  idSala         Int?     @map("id_sala")
+  sala           Sala?    @relation(fields: [idSala], references: [idSala])
+
+  @@index([turma, diaSemana, horaInicio])
   @@map("horarios_aula")
 }
