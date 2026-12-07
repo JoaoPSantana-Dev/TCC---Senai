@@ -7,6 +7,10 @@ export class CreateSalaDto {
 
   @IsString()
   @IsNotEmpty()
+  titulo!: string
+
+  @IsString()
+  @IsNotEmpty()
   andar!: string;
 
   @IsString()

@@ -2,11 +2,10 @@ import { CreateSalaDto } from '../dto/create-sala.dto';
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
 import { UpdateSalaDto } from '../dto/update-sala.dto';
-import { equals } from 'class-validator';
 
 @Injectable()
 export class SalasService {
-  constructor(private prisma: PrismaService) { }
+  constructor(private prisma: PrismaService) {}
 
   criarSala(createSalaDto: CreateSalaDto) {
     return this.prisma.sala.create({
@@ -23,6 +22,7 @@ export class SalasService {
   listarTodasSalas() {
     return this.prisma.sala.findMany({
       include: { horarios: true },
+      orderBy: [{ bloco: 'asc' }, { andar: 'asc' }, { nomeSala: 'asc' }],
     });
   }
 
@@ -46,22 +46,33 @@ export class SalasService {
     });
   }
 
-  async getMapaSalas(cursoId?: string) {
+  async getMapaSalas(filtro?: { bloco?: string; andar?: string; turma?: string }) {
+    // Bloqueia retorno caso nenhum filtro tenha sido escolhido na página HorariosAula
+    if (!filtro?.bloco && !filtro?.andar && !filtro?.turma) {
+      return [];
+    }
+
     const salas = await this.prisma.sala.findMany({
+      where: {
+        ...(filtro.bloco ? { bloco: filtro.bloco } : {}),
+        ...(filtro.andar ? { andar: filtro.andar } : {}),
+      },
       include: {
-        horarios: cursoId
-          ? { where: { nomeCurso: { equals: cursoId } } }
-          : true
+        horarios: filtro.turma
+          ? { where: { nomeCurso: { equals: filtro.turma } } }
+          : true,
       },
     });
 
     return salas.map((sala) => ({
       idSala: sala.idSala,
       nomeSala: sala.nomeSala,
+      titulo: sala.titulo, // remova se não adicionou a coluna titulo
       bloco: sala.bloco,
       andar: sala.andar,
       imagem: sala.imagem,
-      destaque: sala.horarios && sala.horarios.length > 0
+      horarios: sala.horarios,
+      destaque: Boolean(sala.horarios && sala.horarios.length > 0),
     }));
   }
 }
