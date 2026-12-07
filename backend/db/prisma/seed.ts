@@ -82,59 +82,59 @@ async function main() {
     return id;
   }
 
-  const horariosAula = [
-    {
-      nomeCurso: 'TDS-03',
-      professor: 'lincon',
-      materia: 'projeto',
-      turno: 'tarde',
-      dia: 'sexta',
-      idSala: getSalaId('B18'),
-    },
-    {
-      nomeCurso: 'TDS-03',
-      professor: 'lincon',
-      materia: 'iot',
-      turno: 'tarde',
-      dia: 'segunda',
-      idSala: getSalaId('B18'),
-    },
-    {
-      nomeCurso: 'TDS-03',
-      professor: 'osvaldo',
-      materia: 'ppdm',
-      turno: 'tarde',
-      dia: 'segunda',
-      idSala: getSalaId('B10'),
-    },
-    {
-      nomeCurso: 'seila-123',
-      professor: 'ronaldo',
-      materia: 'computaria rs',
-      turno: 'manha',
-      dia: 'quarta',
-      idSala: getSalaId('B12'),
-    },
-  ];
+  // const horariosAula = [
+  //   {
+  //     turma: 'TDS-03',
+  //     professor: 'lincon',
+  //     materia: 'projeto',
+  //     turno: 'tarde',
+  //     dia: 'sexta',
+  //     idSala: getSalaId('B18'),
+  //   },
+  //   {
+  //     nomeCurso: 'TDS-03',
+  //     professor: 'lincon',
+  //     materia: 'iot',
+  //     turno: 'tarde',
+  //     dia: 'segunda',
+  //     idSala: getSalaId('B18'),
+  //   },
+  //   {
+  //     nomeCurso: 'TDS-03',
+  //     professor: 'osvaldo',
+  //     materia: 'ppdm',
+  //     turno: 'tarde',
+  //     dia: 'segunda',
+  //     idSala: getSalaId('B10'),
+  //   },
+  //   {
+  //     nomeCurso: 'seila-123',
+  //     professor: 'ronaldo',
+  //     materia: 'computaria rs',
+  //     turno: 'manha',
+  //     dia: 'quarta',
+  //     idSala: getSalaId('B12'),
+  //   },
+  // ];
 
-  for (const horario of horariosAula) {
-    const jaExiste = await prisma.horarioAula.findFirst({
-      where: {
-        nomeCurso: horario.nomeCurso,
-        professor: horario.professor,
-        materia: horario.materia,
-        turno: horario.turno,
-        dia: horario.dia,
-        idSala: horario.idSala,
-      },
-    });
+  // for (const horario of horariosAula) {
+  //   const jaExiste = await prisma.horarioAula.findFirst({
+  //     where: {
+  //       nomeCurso: horario.nomeCurso,
+  //       professor: horario.professor,
+  //       materia: horario.materia,
+  //       turno: horario.turno,
+  //       dia: horario.dia,
+  //       idSala: horario.idSala,
+  //     },
+  //   });
 
-    if (!jaExiste) {
-      await prisma.horarioAula.create({
-        data: horario,
-      });
-    }
-  }
+  //   if (!jaExiste) {
+  //     await prisma.horarioAula.create({
+  //       data: horario,
+  //     });
+  //   }
+  // }
 }
 
 main()

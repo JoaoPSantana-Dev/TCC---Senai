@@ -50,7 +50,7 @@ export class SalasService {
     const salas = await this.prisma.sala.findMany({
       include: {
         horarios: cursoId
-          ? { where: { nomeCurso: { equals: cursoId } } }
+          ? { where: { turma: { equals: cursoId } } }
           : true
       },
     });

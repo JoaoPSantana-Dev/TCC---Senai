@@ -2,6 +2,7 @@ import {
   BadRequestException,
   Injectable,
   UnprocessableEntityException,
+  NotFoundException,
 } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
 import { Prisma } from '../../../generated/prisma/client';
@@ -83,9 +84,8 @@ export class HorariosAulaService {
       orderBy: [{ horaInicio: 'asc' }, { horaFim: 'asc' }],
     });
   }
-
-  listarUmHorario(id: number) {
-    return this.prisma.horarioAula.findUnique({
+  async listarUmHorario(id: number) {
+    const buscarIdHorario = await this.prisma.horarioAula.findUnique({
       where: { idHorariosAula: id },
       include: { sala: true },
     });
