@@ -5,7 +5,7 @@ import { Mapa } from "../mapa/components/Mapa";
 export default function MapaPage() {
   return (
     <EstruturaTotem mostrarNoticias={false}>
-      <div className="w-full max-w-7xl px-4 pb-12">
+      <div className="mx-auto w-full max-w-7xl px-4 pb-12">
         <Suspense
           fallback={
             <p role="status" className="py-10 text-center text-zinc-600">
