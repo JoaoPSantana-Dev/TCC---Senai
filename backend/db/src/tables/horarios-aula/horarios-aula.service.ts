@@ -15,6 +15,12 @@ import {
   normalizarAulas,
 } from './importacao/normalizar-aulas';
 import {
+  ladoDaTurma,
+  ladosSeCruzam,
+  separarTurma,
+  turmaBase,
+} from './importacao/turma.util';
+import {
   ConsultarHorariosAulaDto,
   ConsultarIntervalosDto,
 } from './dto/consultar-horario.dto';
@@ -38,9 +44,37 @@ export class HorariosAulaService {
     });
   }
 
+  // "TDS-03", "TDS-03 (A)" e "TDS-03 (B)" são a mesma turma
+  // devolve os nomes gravados no banco que valem para o filtro
+  // "TDS-03" traz tudo da turma, inclusive os dois lados
+  // "TDS-03 (A)" traz as aulas do lado A e as da turma inteira
+  private async nomesDaTurma(filtro?: string): Promise<string[] | undefined> {
+    if (!filtro?.trim()) return undefined;
+
+    const { base, lado } = separarTurma(filtro);
+    const gravadas = await this.prisma.horarioAula.findMany({
+      select: { turma: true },
+      distinct: ['turma'],
+    });
+
+    const nomes = gravadas
+      .map((g) => g.turma)
+      .filter((nome) => {
+        const atual = separarTurma(nome);
+        return (
+          atual.base === base &&
+          (lado === null || ladosSeCruzam(atual.lado, lado))
+        );
+      });
+
+    // sem nenhuma aula, a busca pelo nome digitado devolve vazio
+    return nomes.length > 0 ? nomes : [filtro.trim().toUpperCase()];
+  }
+
   async listarTodosHorarios(filtros: ConsultarHorariosAulaDto = {}) {
     const where: Prisma.HorarioAulaWhereInput = {};
-    if (filtros.turma) where.turma = filtros.turma.trim().toUpperCase();
+    const nomes = await this.nomesDaTurma(filtros.turma);
+    if (nomes) where.turma = { in: nomes };
     if (filtros.dia) where.diaSemana = filtros.dia;
     if (filtros.turno) where.turno = filtros.turno;
     if (filtros.hora) {
@@ -53,24 +87,38 @@ export class HorariosAulaService {
       include: { sala: true },
       orderBy: [{ turma: 'asc' }, { diaSemana: 'asc' }, { horaInicio: 'asc' }],
     });
-    return horarios.map((h) => ({ ...h, dia: nomesDias[h.diaSemana] }));
+    return horarios
+      .map((h) => ({
+        ...h,
+        turmaBase: turmaBase(h.turma),
+        lado: ladoDaTurma(h.turma),
+        dia: nomesDias[h.diaSemana],
+      }))
+      .sort(
+        (a, b) =>
+          a.turmaBase.localeCompare(b.turmaBase) ||
+          a.diaSemana - b.diaSemana ||
+          a.horaInicio.localeCompare(b.horaInicio) ||
+          (a.lado ?? '').localeCompare(b.lado ?? ''),
+      );
   }
 
+  // uma entrada por turma, os lados A e B entram na turma de origem
   async listarTurmas() {
     const turmas = await this.prisma.horarioAula.findMany({
       select: { turma: true },
       distinct: ['turma'],
-      orderBy: { turma: 'asc' },
     });
-    return turmas.map((t) => t.turma);
+    return [...new Set(turmas.map((t) => turmaBase(t.turma)))].sort((a, b) =>
+      a.localeCompare(b),
+    );
   }
 
   // os intervalos de início e fim que existem, para montar as linhas da grade
-  listarIntervalos(filtros: ConsultarIntervalosDto) {
+  async listarIntervalos(filtros: ConsultarIntervalosDto) {
+    const nomes = await this.nomesDaTurma(filtros.turma);
     return this.prisma.horarioAula.findMany({
-      where: filtros.turma
-        ? { turma: filtros.turma.trim().toUpperCase() }
-        : undefined,
+      where: nomes ? { turma: { in: nomes } } : undefined,
       select: { horaInicio: true, horaFim: true },
       distinct: ['horaInicio', 'horaFim'],
       orderBy: [{ horaInicio: 'asc' }, { horaFim: 'asc' }],
@@ -139,9 +187,11 @@ export class HorariosAulaService {
       });
     }
 
+    // os lados A e B contam na turma de origem
     const contagem = new Map<string, number>();
     for (const aula of aulas) {
-      contagem.set(aula.turma, (contagem.get(aula.turma) ?? 0) + 1);
+      const base = turmaBase(aula.turma);
+      contagem.set(base, (contagem.get(base) ?? 0) + 1);
     }
 
     const resposta = {
@@ -177,7 +227,16 @@ export class HorariosAulaService {
         if (modo === 'substituir') {
           await tx.horarioAula.deleteMany();
         } else if (modo === 'turmas') {
-          await tx.horarioAula.deleteMany({ where: { turma: { in: turmas } } });
+          // troca a turma inteira: "TDS-03", "TDS-03 (A)" e "TDS-03 (B)" saem juntas
+          const bases = new Set(turmas.map(turmaBase));
+          const gravadas = await tx.horarioAula.findMany({
+            select: { turma: true },
+            distinct: ['turma'],
+          });
+          const apagar = gravadas
+            .map((g) => g.turma)
+            .filter((nome) => bases.has(turmaBase(nome)));
+          await tx.horarioAula.deleteMany({ where: { turma: { in: apagar } } });
         }
 
         for (let i = 0; i < dados.length; i += tamanhoDoLote) {
