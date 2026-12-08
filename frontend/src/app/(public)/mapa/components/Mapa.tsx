@@ -199,7 +199,7 @@ export function Mapa() {
           <button
             type="button"
             onClick={() => router.push("/horario-aulas")}
-            className="rounded-full bg-zinc-800 px-5 py-2 text-sm font-semibold text-white transition-all active:scale-95"
+            className="rounded-full bg-zinc-800 px-5 py-2 text-sm font-semibold text-white transition-all active:scale-95 cursor-pointer"
           >
             {turmaFiltro ? "Alterar Turma" : "Ver minha turma"}
           </button>
@@ -222,7 +222,7 @@ export function Mapa() {
                   onClick={() =>
                     setEscolhaManual({ assinatura, chave: p.chave })
                   }
-                  className={`rounded-full px-5 py-2 text-sm font-semibold transition-all active:scale-95 ${
+                  className={`rounded-full px-5 py-2 text-sm font-semibold transition-all active:scale-95 cursor-pointer ${
                     ativa
                       ? "bg-zinc-800 text-white"
                       : "bg-white text-zinc-700 shadow-sm ring-1 ring-zinc-300"
@@ -433,7 +433,7 @@ function PontoNoMapa({
         onAbrir();
       }}
       style={{ left: `${ponto.x}%`, top: `${ponto.y}%` }}
-      className={`group absolute -translate-x-1/2 -translate-y-1/2 touch-manipulation items-center justify-center rounded-full outline-none hover:z-30 focus-visible:z-30 flex ${
+      className={`group absolute -translate-x-1/2 -translate-y-1/2 touch-manipulation items-center justify-center rounded-full outline-none hover:z-30 focus-visible:z-30 flex cursor-pointer ${
         destaque ? "z-20" : "z-10"
       } ${apoio ? "h-9 w-9" : "h-11 w-11"}`}
     >

@@ -173,7 +173,7 @@ export function HorariosAula() {
             <button
               type="button"
               onClick={() => abrirNoMapa()}
-              className="flex items-center gap-2 rounded-full bg-red-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-red-700 active:scale-95"
+              className="flex items-center gap-2 rounded-full bg-red-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-red-700 active:scale-95 cursor-pointer"
             >
               <MapPin aria-hidden="true" className="size-4" />
               Ver salas no mapa
@@ -309,7 +309,7 @@ function CardAula({
         <button
           type="button"
           onClick={onVerMapa}
-          className="mt-1 inline-flex items-center gap-1 rounded-md bg-zinc-200/80 px-2 py-0.5 text-xs font-medium text-zinc-800 transition-colors hover:bg-red-600 hover:text-white"
+          className="mt-1 inline-flex items-center gap-1 rounded-md bg-zinc-200/80 px-2 py-0.5 text-xs font-medium text-zinc-800 transition-colors hover:bg-red-600 hover:text-white cursor-pointer"
         >
           <MapPin aria-hidden="true" className="size-3.5 shrink-0" />
           <span className="sr-only">Sala </span>

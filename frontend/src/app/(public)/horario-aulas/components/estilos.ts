@@ -5,7 +5,7 @@ export const classeRotulo = "text-sm font-medium text-zinc-800";
 export const classeErro = "text-sm text-red-600";
 
 export const classeCampo =
-  "w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 hover:border-zinc-500 focus-visible:border-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600/25 aria-invalid:border-red-500";
+  "w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 hover:border-zinc-500 focus-visible:border-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600/25 aria-invalid:border-red-500 cursor-pointer";
 
 export const focoVisivel =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2";
