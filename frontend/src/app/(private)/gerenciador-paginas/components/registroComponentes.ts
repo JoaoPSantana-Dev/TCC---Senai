@@ -6,6 +6,7 @@ import {
 } from "@/app/(public)/homepage/components/CartaoMenu";
 import { Mapa } from "@/app/(public)/mapa/Mapa";
 import { Noticias } from "@/components/shared/Noticias";
+import { ObservacaoSecretaria } from "@/components/shared/ObservacaoSecretaria";
 import { Titulo } from "@/components/shared/TituloTotem";
 import { VagasCursos } from "@/components/shared/VagasCursos";
 import { VagasEmprego } from "@/components/shared/VagasEmprego";
@@ -290,6 +291,12 @@ export const registroComponentes: Record<string, DefinicaoComponente> = {
     componente: VagasCursos,
     campos: [],
     painelDeVagas: "curso",
+  },
+
+  ObservacaoSecretaria: {
+    rotulo: "Observação: falar com a secretaria",
+    componente: ObservacaoSecretaria,
+    campos: [],
   },
 
   Noticias: {
