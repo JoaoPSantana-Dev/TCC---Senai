@@ -58,7 +58,7 @@ export const PLANTAS: PlantaMapa[] = [
     andar: "1º Andar",
     andaresApi: ["1º Andar"],
     titulo: "Bloco B — 1º Andar",
-    imagem: "/mapas/bloco-b-1-andar.png",
+    imagem: "/mapas/bloco-b-1-andar-teste.png",
     largura: 2400,
     altura: 936,
     pontos: [

@@ -419,10 +419,10 @@ function PontoNoMapa({
         : "left-1/2 -translate-x-1/2";
 
   const aparencia = destaque
-    ? "h-6 w-6 border-white bg-red-600"
+    ? "h-5 w-5 border-white bg-red-600"
     : apoio
       ? "h-3.5 w-3.5 border-zinc-800 bg-white"
-      : "h-5 w-5 border-white bg-zinc-900";
+      : "h-4 w-4 border-white bg-zinc-900";
 
   return (
     <button
