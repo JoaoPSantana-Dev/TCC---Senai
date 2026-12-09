@@ -7,15 +7,15 @@ interface PaginaDinamicaProps {
   params: Promise<{ slug: string }>;
 }
 
-// mostra no totem qualquer página criada no gerenciador
+// mostra no hub qualquer página criada no gerenciador
 export default async function PaginaDinamica({ params }: PaginaDinamicaProps) {
   const { slug } = await params;
   const pagina = await buscarPaginaPorSlug(slug, await obterToken());
 
-  // páginas do tipo "Administrador" não aparecem para o usuário totem
+  // páginas do tipo "Administrador" não aparecem para o visitante
   // o backend já nega, essa conferência é a segunda barreira
   if (!pagina) notFound();
-  if (pagina.tipoPagina !== "Totem" && !(await ehAdministrador())) notFound();
+  if (pagina.tipoPagina !== "Geral" && !(await ehAdministrador())) notFound();
 
   return (
     <PaginaRenderizada

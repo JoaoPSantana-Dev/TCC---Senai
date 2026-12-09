@@ -9,10 +9,10 @@ import { useEffect, useRef, useState } from "react";
 import { Anchor } from "lucide-react";
 import Link from "next/link";
 
-// componente principal do cabeçalho do totem
+// componente principal do cabeçalho do hub
 // exibe a barra superior com utilitários e, dependendo da rota, ajusta o layout para a homepage ou para as páginas internas
 
-export function HeaderTotem({
+export function HeaderHub({
   ocultarMenu = false,
   semMargem = false,
 }: {

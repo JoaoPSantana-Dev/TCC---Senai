@@ -5,8 +5,8 @@ import {
   iconesMenu,
 } from "@/app/(public)/homepage/components/CartaoMenu";
 import { Mapa } from "@/app/(public)/mapa/Mapa";
-import { Noticias } from "@/components/shared/Noticias";
-import { Titulo } from "@/components/shared/TituloTotem";
+import { ObservacaoSecretaria } from "@/components/shared/ObservacaoSecretaria";
+import { Titulo } from "@/components/shared/TituloHub";
 import { VagasCursos } from "@/components/shared/VagasCursos";
 import { VagasEmprego } from "@/components/shared/VagasEmprego";
 import { VagasEstagio } from "@/components/shared/VagasEstagio";
@@ -20,6 +20,7 @@ import {
 import { BibliotecaStatus } from "@/app/(public)/biblioteca/components/BibliotecaStatus";
 import { type ComponentePagina, limiteComponentes } from "@/lib/paginas";
 import { validarIconeCampo } from "@/lib/iconeSvg";
+import { ehImagemPaginaValida } from "@/lib/imagens";
 import type { TipoVaga } from "@/lib/vagasEditor";
 
 // registro dos componentes que podem ser usados nas páginas
@@ -27,7 +28,13 @@ import type { TipoVaga } from "@/lib/vagasEditor";
 // - adicione ele aqui (rótulo, componente e campos que podem ser editados)
 // - adicione o mesmo componente em backend/db/src/tables/paginas/paginas.constantes.ts (schemaComponentes)
 
-export type TipoCampo = "texto" | "textarea" | "booleano" | "select" | "icone";
+export type TipoCampo =
+  | "texto"
+  | "textarea"
+  | "booleano"
+  | "select"
+  | "icone"
+  | "imagem";
 
 export interface OpcaoCampo {
   valor: string;
@@ -44,6 +51,7 @@ export interface CampoComponente {
   opcoes?: OpcaoCampo[];
   ajuda?: string;
   formato?: "caminho" | "linhas";
+  oculto?: boolean;
 }
 
 export interface DefinicaoComponente {
@@ -52,17 +60,7 @@ export interface DefinicaoComponente {
   componente: ComponentType<any>;
   campos: CampoComponente[];
   painelDeVagas?: TipoVaga;
-  painelDeNoticias?: boolean;
 }
-
-// imagens que existem na pasta /public e podem ser usadas nas páginas
-const imagens: OpcaoCampo[] = [
-  { valor: "senai-logo.png", rotulo: "senai-logo.png" },
-  { valor: "senai-mariano-ferraz.png", rotulo: "senai-mariano-ferraz.png" },
-  { valor: "tubarao.png", rotulo: "tubarao.png" },
-  { valor: "biblioteca.jpg", rotulo: "biblioteca.jpg" },
-  { valor: "horario-biblioteca.jpg", rotulo: "horario-biblioteca.jpg" },
-];
 
 const opcoesIcones: OpcaoCampo[] = Object.entries(iconesMenu).map(
   ([valor, { rotulo }]) => ({ valor, rotulo }),
@@ -84,10 +82,10 @@ export const registroComponentes: Record<string, DefinicaoComponente> = {
       {
         nome: "nomeImagem",
         rotulo: "Imagem",
-        tipo: "select",
+        tipo: "imagem",
         obrigatorio: true,
-        opcoes: imagens,
-        padrao: imagens[0].valor,
+        ajuda: "JPG, PNG, WEBP ou GIF de até 4mb",
+        padrao: null,
       },
       {
         nome: "alt",
@@ -128,16 +126,19 @@ export const registroComponentes: Record<string, DefinicaoComponente> = {
         padrao: "/",
       },
       {
+        // ícone padrão do sistema, usado quando nenhum ícone foi escolhido abaixo
+        // fica escondido do editor, o único seletor é o "iconeEscolhido"
         nome: "icone",
-        rotulo: "Ícone",
+        rotulo: "Ícone padrão",
         tipo: "select",
         obrigatorio: true,
         opcoes: opcoesIcones,
         padrao: opcoesIcones[0].valor,
+        oculto: true,
       },
       {
         nome: "iconeEscolhido",
-        rotulo: "Outro ícone (substitui o de cima)",
+        rotulo: "Ícone",
         tipo: "icone",
         padrao: null,
       },
@@ -242,10 +243,10 @@ export const registroComponentes: Record<string, DefinicaoComponente> = {
       {
         nome: "nomeImagem",
         rotulo: "Imagem",
-        tipo: "select",
+        tipo: "imagem",
         obrigatorio: true,
-        opcoes: imagens,
-        padrao: imagens[0].valor,
+        ajuda: "JPG, PNG, WEBP ou GIF de até 4mb",
+        padrao: null,
       },
       {
         nome: "alt",
@@ -292,11 +293,18 @@ export const registroComponentes: Record<string, DefinicaoComponente> = {
     painelDeVagas: "curso",
   },
 
-  Noticias: {
-    rotulo: "Carrossel de notícias",
-    componente: Noticias,
-    campos: [],
-    painelDeNoticias: true,
+  ObservacaoSecretaria: {
+    rotulo: "Observação: falar com a secretaria",
+    componente: ObservacaoSecretaria,
+    campos: [
+      {
+        nome: "texto",
+        rotulo: "Texto da observação",
+        tipo: "textarea",
+        maximo: 300,
+        padrao: "Obs.: Para mais informações vá para a secretaria.",
+      },
+    ],
   },
 };
 
@@ -332,6 +340,13 @@ export function validarCampo(
   }
 
   const texto = typeof valor === "string" ? valor.trim() : "";
+
+  if (campo.tipo === "imagem") {
+    if (!texto) return campo.obrigatorio ? "Envie uma imagem" : null;
+    return ehImagemPaginaValida(texto)
+      ? null
+      : "Imagem inválida, envie o arquivo de novo";
+  }
 
   if (!texto) return campo.obrigatorio ? "Campo obrigatório" : null;
 

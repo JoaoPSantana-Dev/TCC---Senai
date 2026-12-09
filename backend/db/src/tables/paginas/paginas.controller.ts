@@ -10,7 +10,10 @@ import {
   BadRequestException,
   UseGuards,
   Req,
+  UploadedFile,
+  UseInterceptors,
 } from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
 import { PaginasService } from './paginas.service';
 import { UpdatePaginaDto } from '../dto/update-pagina.dto';
 import { CreatePaginaDto } from '../dto/create-pagina.dto';
@@ -20,9 +23,13 @@ import {
   JwtAuthOpcionalGuard,
 } from '../../modulos/login/jwt-auth.guard';
 import type { RequisicaoAutenticada } from '../../modulos/login/jwt-auth.guard';
+import {
+  enviarImagemBlob,
+  opcoesUploadImagem,
+} from '../noticias/upload-imagem.util';
 
 // quem pode o quê:
-// - ler: qualquer pessoa lê as páginas do tipo "Totem", só o administrador logado lê as de tipo "Administrador"
+// - ler: qualquer pessoa lê as páginas do tipo "Geral", só o administrador logado lê as de tipo "Administrador"
 // - criar, editar e apagar: só administrador
 @Controller('paginas')
 export class PaginasController {
@@ -32,6 +39,16 @@ export class PaginasController {
   @UseGuards(JwtAuthGuard, AdministradorGuard)
   create(@Body() createPaginaDto: CreatePaginaDto) {
     return this.paginasService.criarPagina(createPaginaDto);
+  }
+
+  // envia a imagem de um bloco LinhaSobre, BlocoImagem... e devolve a URL pública
+  // o arquivo vai no campo multipart "imagem", a URL é o que fica salvo em "nomeImagem"
+  @Post('imagens')
+  @UseGuards(JwtAuthGuard, AdministradorGuard)
+  @UseInterceptors(FileInterceptor('imagem', opcoesUploadImagem))
+  async enviarImagem(@UploadedFile() arquivo?: Express.Multer.File) {
+    if (!arquivo) throw new BadRequestException('Envie a imagem');
+    return { url: await enviarImagemBlob(arquivo, 'paginas') };
   }
 
   @Get()

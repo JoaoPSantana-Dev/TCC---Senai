@@ -1,6 +1,6 @@
 import { RenderizadorDinamico } from "@/app/(private)/gerenciador-paginas/components/RenderizadorDinamico";
 import type { ComponentePagina } from "@/lib/paginas";
-import { itensForaDoConteudo, type ItemMenu } from "@/lib/menuTotem";
+import { itensForaDoConteudo, type ItemMenu } from "@/lib/menuHub";
 import { CartaoMenu } from "@/app/(public)/homepage/components/CartaoMenu";
 import { LayoutPagina } from "./LayoutPagina";
 import { filtrarVisiveis } from "@/lib/cartoesHomepage";
@@ -13,7 +13,7 @@ interface PaginaRenderizadaProps {
   administrador?: boolean; // mostra os cartões marcados como só para administrador
 }
 
-// página pública do totem, a moldura vem do LayoutPagina que é a mesma do editor
+// página pública do hub, a moldura vem do LayoutPagina que é a mesma do editor
 export function PaginaRenderizada({
   slug,
   nomePagina,

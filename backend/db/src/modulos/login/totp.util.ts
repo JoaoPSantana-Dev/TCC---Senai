@@ -108,7 +108,7 @@ export function verificarTotp(
 export function montarUriTotp(
   segredo: string,
   conta: string,
-  emissor = 'Totem SENAI',
+  emissor = 'Hub SENAI',
 ) {
   const rotulo = `${encodeURIComponent(emissor)}:${encodeURIComponent(conta)}`;
   const parametros = new URLSearchParams({

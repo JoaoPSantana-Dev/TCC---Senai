@@ -1,28 +1,23 @@
 import type { ReactNode } from "react";
-import { HeaderTotem } from "./HeaderTotem";
-import { Noticias } from "./Noticias";
+import { HeaderHub } from "./HeaderHub";
 import { Footer } from "./Footer";
 
-interface EstruturaTotemProps {
+interface EstruturaHubProps {
   children: ReactNode;
-  mostrarNoticias?: boolean;
   ocultarMenu?: boolean;
   headerSemMargem?: boolean;
 }
 
-export function EstruturaTotem({
+export function EstruturaHub({
   children,
-  mostrarNoticias = true,
   ocultarMenu = false,
   headerSemMargem = false,
-}: EstruturaTotemProps) {
+}: EstruturaHubProps) {
   return (
     <div className="w-full min-h-screen flex flex-col">
-      <HeaderTotem ocultarMenu={ocultarMenu} semMargem={headerSemMargem} />
+      <HeaderHub ocultarMenu={ocultarMenu} semMargem={headerSemMargem} />
 
       <main className="flex w-full flex-1 flex-col">{children}</main>
-
-      {mostrarNoticias && <Noticias />}
 
       <Footer />
     </div>

@@ -8,9 +8,9 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { useCallback, useEffect, useState } from "react";
 import {
   buscarItensMenuNoNavegador,
-  rotasFixasTotem,
+  rotasFixasHub,
   type ItemMenu,
-} from "@/lib/menuTotem";
+} from "@/lib/menuHub";
 
 type NavbarHamburguerProps = {
   className?: string;
@@ -19,7 +19,7 @@ type NavbarHamburguerProps = {
 export function NavbarHamburguer({
   className = "absolute top-1/2 left-6 h-10 w-18 -translate-y-1/2 text-black",
 }: NavbarHamburguerProps) {
-  const [itens, setItens] = useState<ItemMenu[]>(rotasFixasTotem);
+  const [itens, setItens] = useState<ItemMenu[]>(rotasFixasHub);
 
   const carregar = useCallback(async () => {
     setItens(await buscarItensMenuNoNavegador());

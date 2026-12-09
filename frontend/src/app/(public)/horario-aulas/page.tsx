@@ -1,5 +1,5 @@
-import { EstruturaTotem } from "@/components/shared/EstruturaTotem";
-import { Titulo } from "@/components/shared/TituloTotem";
+import { EstruturaHub } from "@/components/shared/EstruturaHub";
+import { Titulo } from "@/components/shared/TituloHub";
 import { ehAdministrador } from "@/lib/sessao";
 import { HorariosAula } from "./components/HorariosAula";
 import { PainelAdminHorarios } from "./components/PainelAdminHorarios";
@@ -11,13 +11,13 @@ export default async function HorarioAulas() {
   const administrador = await ehAdministrador();
 
   return (
-    <EstruturaTotem mostrarNoticias={false}>
+    <EstruturaHub>
       <Titulo texto="Horário das aulas">
         <div className="flex w-full max-w-7xl flex-col gap-8 px-4 pb-12">
           <HorariosAula />
           {administrador && <PainelAdminHorarios />}
         </div>
       </Titulo>
-    </EstruturaTotem>
+    </EstruturaHub>
   );
 }

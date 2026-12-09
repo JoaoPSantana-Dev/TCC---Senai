@@ -29,17 +29,24 @@ export const opcoesUploadImagem = {
         ),
 };
 
-// envia para o Vercel Blob e devolve a URL pública
-export async function enviarImagemNoticia(arquivo: Express.Multer.File) {
+// envia para o vercel blob dentro da pasta indicada e devolve a URL pública
+export async function enviarImagemBlob(
+  arquivo: Express.Multer.File,
+  pasta: 'noticias' | 'paginas',
+) {
   const { url } = await put(
-    `noticias/${randomUUID()}${extensoes[arquivo.mimetype]}`,
+    `${pasta}/${randomUUID()}${extensoes[arquivo.mimetype]}`,
     arquivo.buffer,
     { access: 'public', contentType: arquivo.mimetype },
   );
   return url;
 }
 
-// só apaga o que está no Blob; nomes antigos e caminhos da pasta public são ignorados
+export function enviarImagemNoticia(arquivo: Express.Multer.File) {
+  return enviarImagemBlob(arquivo, 'noticias');
+}
+
+// só apaga o que está no blob, nomes antigos e caminhos da pasta public são ignorados
 const urlBlob = /^https:\/\/[a-z0-9-]+\.public\.blob\.vercel-storage\.com\//;
 
 export async function removerArquivoNoticia(imagem?: string | null) {

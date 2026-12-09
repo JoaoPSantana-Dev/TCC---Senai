@@ -25,7 +25,7 @@ import {
   type ErrosConteudo,
 } from "./registroComponentes";
 import { criarConfigPuck, dicionarioPuck } from "./PuckConfig";
-import { buscarItensMenuNoNavegador } from "@/lib/menuTotem";
+import { buscarItensMenuNoNavegador } from "@/lib/menuHub";
 import {
   cartoesFaltantes,
   sincronizarCartoesComMenu,
@@ -219,7 +219,7 @@ export function EditorPuck({ slug, dadosIniciais }: EditorPuckProps) {
             width: 1080,
             height: "auto",
             icon: "Monitor",
-            label: "Totem (1080 px)",
+            label: "Desktop (1080 px)",
           },
           {
             width: 768,

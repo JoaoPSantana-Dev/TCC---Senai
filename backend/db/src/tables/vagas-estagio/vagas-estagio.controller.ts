@@ -22,7 +22,7 @@ import {
 export class VagasEstagioController {
   constructor(private readonly vagasEstagioService: VagasEstagioService) {}
 
-  // leitura é pública e o totem busca por aqui, escrever exige administrador
+  // leitura é pública e o hub busca por aqui, escrever exige administrador
 
   @Get()
   listarTodasVagasEstagio() {
