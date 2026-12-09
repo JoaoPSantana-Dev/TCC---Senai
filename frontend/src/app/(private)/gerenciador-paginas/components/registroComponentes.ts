@@ -52,6 +52,7 @@ export interface CampoComponente {
   opcoes?: OpcaoCampo[];
   ajuda?: string;
   formato?: "caminho" | "linhas";
+  oculto?: boolean;
 }
 
 export interface DefinicaoComponente {
@@ -127,16 +128,19 @@ export const registroComponentes: Record<string, DefinicaoComponente> = {
         padrao: "/",
       },
       {
+        // ícone padrão do sistema, usado quando nenhum ícone foi escolhido abaixo
+        // fica escondido do editor, o único seletor é o "iconeEscolhido"
         nome: "icone",
-        rotulo: "Ícone",
+        rotulo: "Ícone padrão",
         tipo: "select",
         obrigatorio: true,
         opcoes: opcoesIcones,
         padrao: opcoesIcones[0].valor,
+        oculto: true,
       },
       {
         nome: "iconeEscolhido",
-        rotulo: "Outro ícone (substitui o de cima)",
+        rotulo: "Ícone",
         tipo: "icone",
         padrao: null,
       },
@@ -294,7 +298,15 @@ export const registroComponentes: Record<string, DefinicaoComponente> = {
   ObservacaoSecretaria: {
     rotulo: "Observação: falar com a secretaria",
     componente: ObservacaoSecretaria,
-    campos: [],
+    campos: [
+      {
+        nome: "texto",
+        rotulo: "Texto da observação",
+        tipo: "textarea",
+        maximo: 300,
+        padrao: "Obs.: Para mais informações vá para a secretaria.",
+      },
+    ],
   },
 
   Noticias: {

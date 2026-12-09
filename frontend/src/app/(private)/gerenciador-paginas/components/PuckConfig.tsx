@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { FieldLabel, type Field } from "@puckeditor/core";
+import { FieldLabel, usePuck, type Field } from "@puckeditor/core";
+import { iconesMenu } from "@/app/(public)/homepage/components/CartaoMenu";
 import { LayoutPagina } from "@/components/shared/LayoutPagina";
 import { ehIconeEscolhido } from "@/lib/iconeSvg";
 import { tiposPagina } from "@/lib/paginas";
@@ -51,6 +52,33 @@ function campoTexto(
   };
 }
 
+// seletor de ícone do cartão
+// enquanto nenhum ícone foi escolhido, mostra o ícone do sistema que o cartão já usa no campo "icone"
+// é um componente à parte porque precisa ler as props do cartão selecionado
+function CampoIcone({
+  label,
+  value,
+  onChange,
+}: {
+  label: string;
+  value: unknown;
+  onChange: (valor: unknown) => void;
+}) {
+  const { selectedItem } = usePuck();
+  const chave = selectedItem?.props?.icone;
+  const padrao = typeof chave === "string" ? iconesMenu[chave] : undefined;
+
+  return (
+    <FieldLabel label={label}>
+      <SeletorIcone
+        valor={ehIconeEscolhido(value) ? value : null}
+        padrao={padrao}
+        onChange={(icone) => onChange(icone)}
+      />
+    </FieldLabel>
+  );
+}
+
 function campoParaPuck(campo: CampoComponente): Field {
   const label = campo.ajuda ? `${campo.rotulo} (${campo.ajuda})` : campo.rotulo;
 
@@ -95,14 +123,7 @@ function campoParaPuck(campo: CampoComponente): Field {
         }: {
           value: unknown;
           onChange: (valor: unknown) => void;
-        }) => (
-          <FieldLabel label={label}>
-            <SeletorIcone
-              valor={ehIconeEscolhido(value) ? value : null}
-              onChange={(icone) => onChange(icone)}
-            />
-          </FieldLabel>
-        ),
+        }) => <CampoIcone label={label} value={value} onChange={onChange} />,
       };
     default:
       // link interno não pode ser alterado, "/sobre" precisa continuar minúsculo
@@ -131,7 +152,9 @@ const componentes = Object.fromEntries(
         label: definicao.rotulo,
         fields: {
           ...Object.fromEntries(
-            definicao.campos.map((campo) => [campo.nome, campoParaPuck(campo)]),
+            definicao.campos
+              .filter((campo) => !campo.oculto)
+              .map((campo) => [campo.nome, campoParaPuck(campo)]),
           ),
           // painel para adicionar, editar e excluir as vagas do banco
           // "__vagas" não guarda valor nenhum: é só o lugar onde o painel aparece
