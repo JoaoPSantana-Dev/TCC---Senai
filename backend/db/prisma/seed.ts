@@ -2,6 +2,7 @@ import 'dotenv/config';
 import { PrismaMariaDb } from '@prisma/adapter-mariadb';
 import { PrismaClient } from '../generated/prisma/client';
 
+
 // usa a mesma DATABASE_URL do backend incluindo o ssl exigido pelo tidb cloud
 const url = new URL(process.env.DATABASE_URL!);
 const usarSsl = ['strict', 'true'].includes(

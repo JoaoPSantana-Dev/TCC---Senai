@@ -37,12 +37,12 @@ export function LayoutPagina({
     return (
       <>
       <FundoParticulas />
-      <EstruturaTotem mostrarNoticias={false} ocultarMenu headerSemMargem>
+      <EstruturaHub ocultarMenu headerSemMargem>
         <HeroNoticias />
         <nav className="mx-auto w-full max-w-6xl rounded-xl px-4 py-10">
           {children}
         </nav>
-      </EstruturaTotem>
+      </EstruturaHub>
       </>
     );
   }

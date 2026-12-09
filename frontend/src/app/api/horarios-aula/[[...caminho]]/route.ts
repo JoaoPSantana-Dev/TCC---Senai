@@ -14,15 +14,15 @@ const rotasPermitidas: {
   caminho: RegExp;
   soAdministrador: boolean;
 }[] = [
-  { metodo: "GET", caminho: /^$/, soAdministrador: false }, // lista, com filtros
-  { metodo: "GET", caminho: /^turmas$/, soAdministrador: false },
-  { metodo: "GET", caminho: /^intervalos$/, soAdministrador: false },
-  { metodo: "GET", caminho: /^\d+$/, soAdministrador: false },
-  { metodo: "POST", caminho: /^$/, soAdministrador: true }, // criar uma aula
-  { metodo: "POST", caminho: /^importar$/, soAdministrador: true },
-  { metodo: "PATCH", caminho: /^\d+$/, soAdministrador: true },
-  { metodo: "DELETE", caminho: /^\d+$/, soAdministrador: true },
-];
+    { metodo: "GET", caminho: /^$/, soAdministrador: false }, // lista, com filtros
+    { metodo: "GET", caminho: /^turmas$/, soAdministrador: false },
+    { metodo: "GET", caminho: /^intervalos$/, soAdministrador: false },
+    { metodo: "GET", caminho: /^\d+$/, soAdministrador: false },
+    { metodo: "POST", caminho: /^$/, soAdministrador: true }, // criar uma aula
+    { metodo: "POST", caminho: /^importar$/, soAdministrador: true },
+    { metodo: "PATCH", caminho: /^\d+$/, soAdministrador: true },
+    { metodo: "DELETE", caminho: /^\d+$/, soAdministrador: true },
+  ];
 
 // só esses filtros chegam ao backend
 const filtrosPermitidos = ["turma", "dia", "turno", "hora", "modo", "validar"];
@@ -59,23 +59,24 @@ async function repassar(
   }
 
   const token = await obterToken();
-  if (!token) {
-    return NextResponse.json(
-      { message: "Faça login para continuar" },
-      { status: 401 },
-    );
+  if (rota.soAdministrador) {
+    if (!token) {
+      return NextResponse.json(
+        { message: "Faça login para continuar" },
+        { status: 401 },
+      );
+    }
+
+    if (!(await ehAdministrador())) {
+      return NextResponse.json(
+        { message: "Apenas administradores podem fazer isso" },
+        { status: 403 },
+      );
+    }
   }
 
-  if (rota.soAdministrador && !(await ehAdministrador())) {
-    return NextResponse.json(
-      { message: "Apenas administradores podem fazer isso" },
-      { status: 403 },
-    );
-  }
-
-  const headers: Record<string, string> = {
-    Authorization: `Bearer ${token}`,
-  };
+  const headers: Record<string, string> = {};
+  if (!token) headers.Autorizacao = `Bearer ${token}`
   let corpo: BodyInit | undefined;
 
   if (subcaminho === "importar") {

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Titulo } from "@/components/shared/TituloTotem";
+
 import { apiUrl } from "@/lib/paginas";
 import { useRouter, useSearchParams } from "next/navigation";
 import { type MouseEvent, useEffect, useMemo, useState } from "react";
@@ -13,6 +13,7 @@ import {
   chaveSala,
   chavesDoPonto,
 } from "./Mapa.data";
+import { Titulo } from "@/components/shared/TituloHub";
 
 interface HorarioAulaAPI {
   idHorariosAula: number;

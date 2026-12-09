@@ -5,8 +5,7 @@ import {
   iconesMenu,
 } from "@/app/(public)/homepage/components/CartaoMenu";
 import { Mapa } from "@/app/(public)/mapa/components/Mapa";
-import { Noticias } from "@/components/shared/Noticias";
-import { Titulo } from "@/components/shared/TituloTotem";
+
 import { VagasCursos } from "@/components/shared/VagasCursos";
 import { VagasEmprego } from "@/components/shared/VagasEmprego";
 import { VagasEstagio } from "@/components/shared/VagasEstagio";
@@ -22,6 +21,8 @@ import { type ComponentePagina, limiteComponentes } from "@/lib/paginas";
 import { validarIconeCampo } from "@/lib/iconeSvg";
 import { ehImagemPaginaValida } from "@/lib/imagens";
 import type { TipoVaga } from "@/lib/vagasEditor";
+import { ObservacaoSecretaria } from "@/components/shared/ObservacaoSecretaria";
+import { Titulo } from "@/components/shared/TituloHub";
 
 // registro dos componentes que podem ser usados nas páginas
 // para colocar um componente novo no gerenciador:

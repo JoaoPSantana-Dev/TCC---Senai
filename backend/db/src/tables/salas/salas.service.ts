@@ -2,7 +2,6 @@ import { CreateSalaDto } from '../dto/create-sala.dto';
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
 import { UpdateSalaDto } from '../dto/update-sala.dto';
-import { equals } from 'class-validator';
 
 @Injectable()
 export class SalasService {

@@ -1,10 +1,11 @@
 import { Suspense } from "react";
-import { EstruturaTotem } from "@/components/shared/EstruturaTotem";
+
 import { Mapa } from "../mapa/components/Mapa";
+import { EstruturaHub } from "@/components/shared/EstruturaHub";
 
 export default function MapaPage() {
   return (
-    <EstruturaTotem mostrarNoticias={false}>
+    <EstruturaHub>
       <div className="mx-auto w-full max-w-7xl px-4 pb-12">
         <Suspense
           fallback={
@@ -16,6 +17,6 @@ export default function MapaPage() {
           <Mapa />
         </Suspense>
       </div>
-    </EstruturaTotem>
+    </EstruturaHub>
   );
 }

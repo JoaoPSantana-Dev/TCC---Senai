@@ -1,8 +1,9 @@
-import { EstruturaTotem } from "@/components/shared/EstruturaTotem";
-import { Titulo } from "@/components/shared/TituloTotem";
+
 import { ehAdministrador } from "@/lib/sessao";
 import { HorariosAula } from "./components/HorariosAula";
 import { PainelAdminHorarios } from "./components/PainelAdminHorarios";
+import { EstruturaHub } from "@/components/shared/EstruturaHub";
+import { Titulo } from "@/components/shared/TituloHub";
 
 // tela de horário das aulas das turmas
 // o painel de importar/editar só é montado para administrador
