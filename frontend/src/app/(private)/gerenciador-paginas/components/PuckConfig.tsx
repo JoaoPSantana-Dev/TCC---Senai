@@ -7,6 +7,7 @@ import { PainelNoticiasNoEditor } from "./PainelNoticiasNoEditor";
 import { PainelVagasNoEditor } from "./PainelVagasNoEditor";
 import { CampoTextoPuck } from "./CampoTextoPuck";
 import { SeletorIcone } from "./SeletorIcone";
+import { SeletorImagem } from "./SeletorImagem";
 import {
   registroComponentes,
   type CampoComponente,
@@ -66,6 +67,24 @@ function campoParaPuck(campo: CampoComponente): Field {
           label: opcao.rotulo,
           value: opcao.valor,
         })),
+      };
+    case "imagem":
+      return {
+        type: "custom",
+        render: ({
+          value,
+          onChange,
+        }: {
+          value: unknown;
+          onChange: (valor: unknown) => void;
+        }) => (
+          <FieldLabel label={label}>
+            <SeletorImagem
+              valor={typeof value === "string" ? value : ""}
+              onChange={(imagem) => onChange(imagem)}
+            />
+          </FieldLabel>
+        ),
       };
     case "icone":
       return {

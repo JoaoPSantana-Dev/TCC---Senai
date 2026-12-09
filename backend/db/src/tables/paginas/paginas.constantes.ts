@@ -196,7 +196,11 @@ export const schemaComponentes: Record<string, Record<string, CampoSchema>> = {
 export const tiposComponentes = Object.keys(schemaComponentes);
 
 const regexCaminho = /^\/[A-Za-z0-9\-_/]*$/;
+// aceita o nome de um arquivo da pasta public
+// ou a URL de uma imagem enviada pelo editor do vercel blob, pasta paginas/
 const regexArquivoImagem = /^[A-Za-z0-9._-]+\.(png|jpe?g|webp|svg|gif)$/i;
+const regexUrlImagemEnviada =
+  /^https:\/\/[a-z0-9-]+\.public\.blob\.vercel-storage\.com\/paginas\/[A-Za-z0-9._-]+\.(png|jpe?g|webp|gif)$/i;
 
 // devolve a lista de erros das props de apenas um componente
 export function validarPropsComponente(
@@ -268,9 +272,13 @@ export function validarPropsComponente(
         `${prefixo}: "${nome}" deve ser um caminho interno que comece com "/"`,
       );
     }
-    if (campo.formato === 'arquivo-imagem' && !regexArquivoImagem.test(valor)) {
+    if (
+      campo.formato === 'arquivo-imagem' &&
+      !regexArquivoImagem.test(valor) &&
+      !regexUrlImagemEnviada.test(valor)
+    ) {
       erros.push(
-        `${prefixo}: "${nome}" deve ser o nome de um arquivo de imagem (ex.: foto.png)`,
+        `${prefixo}: "${nome}" deve ser uma imagem enviada pelo editor ou o nome de um arquivo de imagem (ex.: foto.png)`,
       );
     }
   }
