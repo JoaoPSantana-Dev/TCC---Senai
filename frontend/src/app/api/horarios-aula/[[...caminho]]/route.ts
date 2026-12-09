@@ -76,7 +76,7 @@ async function repassar(
   }
 
   const headers: Record<string, string> = {};
-  if (!token) headers.Autorizacao = `Bearer ${token}`
+  if (token) headers.Authorization = `Bearer ${token}`
   let corpo: BodyInit | undefined;
 
   if (subcaminho === "importar") {
