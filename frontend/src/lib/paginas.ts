@@ -27,6 +27,10 @@ export const slugsReservados: readonly string[] = [
   "usuarios",
   "seguranca",
   "api",
+  "sobre",
+  "sobre-senai-mariano-ferraz",
+  "horario-aulas",
+  "mapa",
 ];
 
 export interface ComponentePagina {

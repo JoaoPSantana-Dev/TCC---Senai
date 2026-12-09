@@ -22,19 +22,19 @@ export const slugsReservados: readonly string[] = [
   'usuarios',
   'seguranca',
   'api',
+  'sobre',
+  'sobre-senai-mariano-ferraz',
+  'horario-aulas',
+  'mapa',
 ];
 
 // páginas que o hub busca pelo slug (se forem apagadas, tudo explode)
 export const slugsDoSistema: readonly string[] = [
-  'sobre',
   'descanso',
   'homepage',
-  'mapa',
   'vagas-empregos',
   'vagas-estagios',
   'vagas-cursos',
-  'sobre-senai-mariano-ferraz',
-  'horario-aulas',
   'biblioteca',
 ];
 

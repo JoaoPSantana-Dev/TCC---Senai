@@ -19,7 +19,16 @@ export interface ItemMenu {
 const slugsForaDoMenu = ["homepage", "descanso"];
 
 // todas as páginas estão no banco
-export const rotasFixasHub: ItemMenu[] = [];
+export const rotasFixasHub: ItemMenu[] = [
+  { titulo: "Sobre o SENAI", href: "/sobre", icone: "info" },
+  {
+    titulo: "Sobre o SENAI Mariano Ferraz",
+    href: "/sobre-senai-mariano-ferraz",
+    icone: "predio",
+  },
+  { titulo: "Horário das aulas", href: "/horario-aulas", icone: "relogio" },
+  { titulo: "Mapa da escola", href: "/mapa", icone: "mapa" },
+];
 
 export const rotasPrivadas: ItemMenu[] = [
   {
@@ -37,9 +46,7 @@ export const rotasPrivadas: ItemMenu[] = [
 ];
 
 function itensReserva(administrador: boolean) {
-  return administrador
-    ? [...rotasFixasHub, ...rotasPrivadas]
-    : rotasFixasHub;
+  return administrador ? [...rotasFixasHub, ...rotasPrivadas] : rotasFixasHub;
 }
 
 // ícone das páginas que já existem, as novas usam "info"
