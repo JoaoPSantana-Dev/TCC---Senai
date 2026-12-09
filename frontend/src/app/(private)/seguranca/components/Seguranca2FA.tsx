@@ -22,7 +22,7 @@ async function chamar(acao: string, corpo?: unknown) {
 function baixarCodigos(codigos: string[]) {
   const blob = new Blob(
     [
-      `Codigos de recuperacação - Totem SENAI\nCada código funciona uma única vez \n\n ${codigos.join("\n")}\n`,
+      `Codigos de recuperacação - Hub SENAI\nCada código funciona uma única vez \n\n ${codigos.join("\n")}\n`,
     ],
     { type: "text/plain" },
   );

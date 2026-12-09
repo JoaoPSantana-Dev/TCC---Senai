@@ -4,7 +4,7 @@ import { urlImagemPagina } from "@/lib/imagens";
 // blocos simples de conteúdo para montar páginas no gerenciador
 // título, subtítulo, texto, lista e imagem
 // todos levam data-bloco, o LayoutPagina usa isso para desenhar o cartão claro em volta deles,
-// igual ao das páginas de texto originais como biblioteca, sobre, etc, tanto no totem quanto no editor
+// igual ao das páginas de texto originais como biblioteca, sobre, etc, tanto no hub quanto no editor
 
 const coluna = "mx-auto w-full max-w-4xl";
 

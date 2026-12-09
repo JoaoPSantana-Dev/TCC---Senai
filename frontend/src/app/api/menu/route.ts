@@ -1,4 +1,4 @@
-import { buscarItensMenu } from "@/lib/menuTotem";
+import { buscarItensMenu } from "@/lib/menuHub";
 import { ehAdministrador, obterToken } from "@/lib/sessao";
 import { NextResponse } from "next/server";
 

@@ -6,7 +6,7 @@ import type { ComponentePagina } from "@/lib/paginas";
 // a migration "conectar_descanso_e_homepage_ao_editor" grava estes mesmos cartões no banco
 
 export const tituloPadraoHomepage =
-  "Bem-vindo ao totem do SENAI Mariano Ferraz!";
+  "Bem-vindo ao hub de informações do SENAI Mariano Ferraz!";
 
 export const conteudoPadraoHomepage: ComponentePagina[] = [
   {

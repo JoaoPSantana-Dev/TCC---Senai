@@ -29,7 +29,7 @@ import {
 } from '../noticias/upload-imagem.util';
 
 // quem pode o quê:
-// - ler: qualquer pessoa lê as páginas do tipo "Totem", só o administrador logado lê as de tipo "Administrador"
+// - ler: qualquer pessoa lê as páginas do tipo "Geral", só o administrador logado lê as de tipo "Administrador"
 // - criar, editar e apagar: só administrador
 @Controller('paginas')
 export class PaginasController {
@@ -41,7 +41,7 @@ export class PaginasController {
     return this.paginasService.criarPagina(createPaginaDto);
   }
 
-  // envia a imagem de um bloco, LinhaSobre, BlocoImagem... e devolve a URL pública
+  // envia a imagem de um bloco LinhaSobre, BlocoImagem... e devolve a URL pública
   // o arquivo vai no campo multipart "imagem", a URL é o que fica salvo em "nomeImagem"
   @Post('imagens')
   @UseGuards(JwtAuthGuard, AdministradorGuard)

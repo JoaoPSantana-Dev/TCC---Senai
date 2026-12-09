@@ -46,7 +46,7 @@ function tituloValido(corpo: { titulo?: string }, obrigatorio: boolean) {
 export class NoticiasController {
   constructor(private readonly noticiasService: NoticiasService) {}
 
-  // leitura é pública, o totem busca por aqui
+  // leitura é pública, o hub busca por aqui
   // escrever exige administrador
 
   @Get()

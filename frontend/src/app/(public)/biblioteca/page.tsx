@@ -1,11 +1,11 @@
-import { EstruturaTotem } from "@/components/shared/EstruturaTotem";
-import { Titulo } from "@/components/shared/TituloTotem";
+import { EstruturaHub } from "@/components/shared/EstruturaHub";
+import { Titulo } from "@/components/shared/TituloHub";
 import { BibliotecaStatus } from "./components/BibliotecaStatus";
 import Image from "next/image";
 
 export default function Biblioteca() {
   return (
-    <EstruturaTotem mostrarNoticias={false}>
+    <EstruturaHub mostrarNoticias={false}>
       <Titulo texto='Biblioteca SENAI "Mariano Ferraz"'>
         <section className="my-8 w-full p-8 shadow-md bg-[#f9f9f9] lg:w-1/2 lg:rounded-2xl">
           <div className="text-justify text-base mb-4">
@@ -142,6 +142,6 @@ export default function Biblioteca() {
           </p>
         </section>
       </Titulo>
-    </EstruturaTotem>
+    </EstruturaHub>
   );
 }

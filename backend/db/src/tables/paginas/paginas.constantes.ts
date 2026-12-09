@@ -5,7 +5,7 @@ import { validarIcone } from './icone.validacao';
 // frontend/src/lib/paginas.ts e frontend/src/app/(private)/gerenciador-paginas/components/registroComponentes.tsx
 // se mudar algo aqui, lembre de mudar lá também
 
-export const tiposPagina = ['Administrador', 'Totem'] as const;
+export const tiposPagina = ['Administrador', 'Geral'] as const;
 
 // letras minúsculas, números e hífen. Sem hífen no começo/fim e sem "--"
 export const regexSlug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -24,7 +24,7 @@ export const slugsReservados: readonly string[] = [
   'api',
 ];
 
-// páginas que o totem busca pelo slug (se forem apagadas, tudo explode)
+// páginas que o hub busca pelo slug (se forem apagadas, tudo explode)
 export const slugsDoSistema: readonly string[] = [
   'sobre',
   'descanso',
@@ -190,14 +190,13 @@ export const schemaComponentes: Record<string, Record<string, CampoSchema>> = {
   VagasEstagio: {},
   VagasCursos: {},
   Noticias: {},
-  ObservacaoSecretaria: { texto: { tipo: 'string', max: 300 } },
 };
 
 export const tiposComponentes = Object.keys(schemaComponentes);
 
 const regexCaminho = /^\/[A-Za-z0-9\-_/]*$/;
 // aceita o nome de um arquivo da pasta public
-// ou a URL de uma imagem enviada pelo editor do vercel blob, pasta paginas/
+// ou a URL de uma imagem enviada pelo editor vercel blob, pasta paginas/
 const regexArquivoImagem = /^[A-Za-z0-9._-]+\.(png|jpe?g|webp|svg|gif)$/i;
 const regexUrlImagemEnviada =
   /^https:\/\/[a-z0-9-]+\.public\.blob\.vercel-storage\.com\/paginas\/[A-Za-z0-9._-]+\.(png|jpe?g|webp|gif)$/i;

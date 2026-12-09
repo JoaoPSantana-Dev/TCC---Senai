@@ -25,7 +25,7 @@ import {
 } from './paginas.homepage';
 
 // único tipo de página que quem não é administrador pode ler
-const tipoPublico = 'Totem';
+const tipoPublico = 'Geral';
 
 function temCodigo(erro: unknown, codigo: string) {
   return (
@@ -135,7 +135,7 @@ export class PaginasService {
   }
 
   // a listagem não precisa do conteúdo
-  // quem não é administrador só recebe as páginas do tipo "Totem"
+  // quem não é administrador só recebe as páginas do tipo "Geral"
   async listarTodasPaginas(administrador = false) {
     const paginas = await this.prisma.pagina.findMany({
       where: administrador ? undefined : { tipoPagina: tipoPublico },
@@ -180,7 +180,7 @@ export class PaginasService {
 
     if (slugsDoSistema.includes(pagina.slug)) {
       throw new ConflictException(
-        `A página "${pagina.slug}" é usada pelo totem e não pode ser excluída`,
+        `A página "${pagina.slug}" é usada pelo hub e não pode ser excluída`,
       );
     }
 

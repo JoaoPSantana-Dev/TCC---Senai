@@ -45,7 +45,7 @@ export default function Paginas() {
     if (excluindoId !== null) return;
 
     if (pagina.protegida) {
-      alerta.erro("Essa página é usada pelo totem e não pode ser excluída");
+      alerta.erro("Essa página é usada pelo hub e não pode ser excluída");
       return;
     }
 
@@ -136,11 +136,11 @@ export default function Paginas() {
                   </div>
 
                   <div className="flex items-center gap-2 shrink-0">
-                    {pagina.tipoPagina === "Totem" && (
+                    {pagina.tipoPagina === "Geral" && (
                       <Link
                         href={`/${pagina.slug}`}
                         target="_blank"
-                        title="Abrir a página no totem"
+                        title="Abrir a página no hub"
                         className="p-2 text-zinc-600 cursor-pointer hover:text-yellow-600 duration-200"
                       >
                         <ExternalLink size={20} />
@@ -158,7 +158,7 @@ export default function Paginas() {
                       type="button"
                       title={
                         pagina.protegida
-                          ? "Essa página é usada pelo totem e não pode ser excluída"
+                          ? "Essa página é usada pelo hub e não pode ser excluída"
                           : "Excluir"
                       }
                       disabled={pagina.protegida || excluindoId !== null}

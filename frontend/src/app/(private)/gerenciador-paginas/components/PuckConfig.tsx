@@ -53,7 +53,7 @@ function campoTexto(
 }
 
 // seletor de ícone do cartão
-// enquanto nenhum ícone foi escolhido, mostra o ícone do sistema que o cartão já usa no campo "icone"
+// enquanto nenhum ícone foi escolhido, mostra o ícone do sistema que o cartão já usa (campo "icone")
 // é um componente à parte porque precisa ler as props do cartão selecionado
 function CampoIcone({
   label,
@@ -132,7 +132,7 @@ function campoParaPuck(campo: CampoComponente): Field {
   }
 }
 
-// o puck manda "id" e "puck" junto com as props, os componentes do totem não conhecem isso
+// o puck manda "id" e "puck" junto com as props, os componentes do hub não conhecem isso
 function semPropsInternas(props: Record<string, unknown>) {
   const resto = { ...props };
   delete resto.id;

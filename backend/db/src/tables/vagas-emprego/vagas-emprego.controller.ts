@@ -22,7 +22,7 @@ import {
 export class VagasEmpregoController {
   constructor(private readonly vagasEmpregoService: VagasEmpregoService) {}
 
-  // leitura é pública e o totem busca por aqui, escrever exige administrador
+  // leitura é pública e o hub busca por aqui, escrever exige administrador
 
   @Get()
   listarTodasVagasEmprego() {

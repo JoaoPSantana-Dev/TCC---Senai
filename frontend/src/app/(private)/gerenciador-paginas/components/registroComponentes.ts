@@ -5,9 +5,8 @@ import {
   iconesMenu,
 } from "@/app/(public)/homepage/components/CartaoMenu";
 import { Mapa } from "@/app/(public)/mapa/Mapa";
-import { Noticias } from "@/components/shared/Noticias";
 import { ObservacaoSecretaria } from "@/components/shared/ObservacaoSecretaria";
-import { Titulo } from "@/components/shared/TituloTotem";
+import { Titulo } from "@/components/shared/TituloHub";
 import { VagasCursos } from "@/components/shared/VagasCursos";
 import { VagasEmprego } from "@/components/shared/VagasEmprego";
 import { VagasEstagio } from "@/components/shared/VagasEstagio";
@@ -307,13 +306,6 @@ export const registroComponentes: Record<string, DefinicaoComponente> = {
         padrao: "Obs.: Para mais informações vá para a secretaria.",
       },
     ],
-  },
-
-  Noticias: {
-    rotulo: "Carrossel de notícias",
-    componente: Noticias,
-    campos: [],
-    painelDeNoticias: true,
   },
 };
 
