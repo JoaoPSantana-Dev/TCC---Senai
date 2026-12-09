@@ -30,7 +30,7 @@ export interface CampoVaga {
 
 export interface ConfigVaga {
   tipo: TipoVaga;
-  caminhoBackend: string; // rota pública do backend, a mesma que o painel do totem lê
+  caminhoBackend: string; // rota pública do backend, a mesma que o painel do hub lê
   idCampo: string;
   campoTitulo: string;
   campoSubtitulo: string;

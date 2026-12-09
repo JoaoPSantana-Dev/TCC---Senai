@@ -7,7 +7,7 @@ import { BotaoSair } from "./BotaoSair";
 import type { Usuario } from "@/lib/usuarios";
 
 // botão com as iniciais do usuário e o painel da conta, nome, email, função, links e sair
-// usado no HeaderPrivate e no HeaderTotem, que só mostram para administrador
+// usado no HeaderPrivate e no HeaderHub, que só mostram para administrador
 
 function iniciaisDoNome(nome: string) {
   const partes = nome.trim().split(/\s+/).filter(Boolean);

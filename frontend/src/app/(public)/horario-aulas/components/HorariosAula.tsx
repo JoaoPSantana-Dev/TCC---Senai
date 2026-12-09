@@ -277,6 +277,13 @@ function CardAula({
       }`}
     >
       <p className="font-semibold text-zinc-900">{aula.disciplina}</p>
+      {aula.lado ? (
+        <span className="py-0.5 text-xs font-semibold text-red-500">
+          Lado {aula.lado}
+        </span>
+      ) : (
+        <span className="py-0.5 text-xs font-semibold text-red-500">Todos</span>
+      )}
       {aula.professor && <p className="text-zinc-600">{aula.professor}</p>}
       {sala && (
         <p className="mt-0.5 flex items-center gap-1 text-zinc-600">

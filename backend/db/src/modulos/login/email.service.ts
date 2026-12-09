@@ -31,7 +31,7 @@ export class EmailService {
     link: string,
     validadeMin: number,
   ) {
-    const assunto = 'Recuperação de senha - Totem SENAI';
+    const assunto = 'Recuperação de senha - Hub SENAI';
     const texto =
       `Olá, ${nome}\n\n` +
       `Recebemos um pedido para redefinir sua senha. Abra o link abaixo (vale por ${validadeMin} minutos):\n\n` +

@@ -40,10 +40,12 @@ function lerDadosDoSvg(svg: SVGSVGElement | null) {
 
 interface SeletorIconeProps {
   valor: IconeMenu | null;
+  // ícone do sistema mostrado enquanto nada foi escolhido
+  padrao?: { rotulo: string; icone: LucideIcon };
   onChange: (icone: IconeMenu | null) => void;
 }
 
-export function SeletorIcone({ valor, onChange }: SeletorIconeProps) {
+export function SeletorIcone({ valor, padrao, onChange }: SeletorIconeProps) {
   const [aberto, setAberto] = useState(false);
   const [busca, setBusca] = useState("");
   const [limite, setLimite] = useState(porPagina);
@@ -93,6 +95,8 @@ export function SeletorIcone({ valor, onChange }: SeletorIconeProps) {
               tamanho={36}
               className="text-zinc-900"
             />
+          ) : padrao ? (
+            <padrao.icone size={36} className="text-zinc-900" />
           ) : (
             <span className="px-1 text-center text-[11px] leading-tight text-zinc-400">
               sem ícone
@@ -102,7 +106,11 @@ export function SeletorIcone({ valor, onChange }: SeletorIconeProps) {
 
         <div className="flex min-w-0 flex-col gap-1">
           <span className="truncate text-sm font-medium">
-            {valor ? rotuloDoIcone(valor.nome) : "Nenhum ícone escolhido"}
+            {valor
+              ? rotuloDoIcone(valor.nome)
+              : padrao
+                ? `${padrao.rotulo}`
+                : "Nenhum ícone escolhido"}
           </span>
           <div className="flex gap-3 text-sm">
             <button
@@ -156,7 +164,10 @@ export function SeletorIcone({ valor, onChange }: SeletorIconeProps) {
                       aria-label={item.rotulo}
                       onClick={(evento: MouseEvent<HTMLButtonElement>) => {
                         const svg = evento.currentTarget.querySelector("svg");
-                        const icone = limparIcone(item.nome, lerDadosDoSvg(svg));
+                        const icone = limparIcone(
+                          item.nome,
+                          lerDadosDoSvg(svg),
+                        );
                         if (icone.dados.length === 0) return;
                         onChange(icone);
                         setAberto(false);

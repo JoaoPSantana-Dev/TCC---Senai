@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
-import { EstruturaTotem } from "@/components/shared/EstruturaTotem";
-import { Titulo } from "@/components/shared/TituloTotem";
+import { EstruturaHub } from "@/components/shared/EstruturaHub";
+import { Titulo } from "@/components/shared/TituloHub";
 import { HeroNoticias } from "@/components/shared/HeroNoticias";
 
 // a "moldura" padrão de cada tipo de página
 // é usada pela página pública PaginaRenderizada e pelo canvas do editor puck
-// então o que se vê no editor é o mesmo layout que vai para o totem
+// então o que se vê no editor é o mesmo layout que vai para o hub
 
 // o :has() acha os blocos em qualquer nível, então vale também dentro da área do editor
 const cartaoDosBlocos =
@@ -34,23 +34,23 @@ export function LayoutPagina({
 
   if (slug === "homepage") {
     return (
-      <EstruturaTotem mostrarNoticias={false} ocultarMenu headerSemMargem>
+      <EstruturaHub ocultarMenu headerSemMargem>
         <HeroNoticias />
         <nav className="mx-auto w-full max-w-6xl rounded-xl px-4 py-10">
           {children}
         </nav>
-      </EstruturaTotem>
+      </EstruturaHub>
     );
   }
 
   return (
-    <EstruturaTotem mostrarNoticias={false} ocultarMenu={ocultarMenu}>
+    <EstruturaHub ocultarMenu={ocultarMenu}>
       <Titulo texto={nomePagina} />
       <div className="flex flex-col justify-center max-w-6xl w-full p-6 md:p-12 mx-auto">
         <section className={`flex flex-col gap-6 w-full ${cartaoDosBlocos}`}>
           {children}
         </section>
       </div>
-    </EstruturaTotem>
+    </EstruturaHub>
   );
 }

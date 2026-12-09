@@ -14,6 +14,7 @@ import {
   mensagemDeErro,
   nomeDaSala,
   nomesDias,
+  turmaBase,
   type DadosAula,
   type HorarioAula,
 } from "@/lib/horariosAula";
@@ -114,7 +115,7 @@ export function EditarHorariosModal({ aoFechar }: { aoFechar: () => void }) {
       }
 
       alerta.sucesso(nova ? "Aula adicionada" : "Aula atualizada");
-      setEscolhida(corpo.turma); // mostra a turma da aula que acabou de salvar
+      setEscolhida(turmaBase(corpo.turma)); // mostra a turma da aula que acabou de salvar, os lados A e B ficam na turma
       setEdicao(null);
       depoisDeMudar();
     } catch {
@@ -258,6 +259,9 @@ export function EditarHorariosModal({ aoFechar }: { aoFechar: () => void }) {
                       Disciplina
                     </th>
                     <th scope="col" className="p-3 font-medium">
+                      Divisão da turma
+                    </th>
+                    <th scope="col" className="p-3 font-medium">
                       Professor
                     </th>
                     <th scope="col" className="p-3 font-medium">
@@ -280,8 +284,17 @@ export function EditarHorariosModal({ aoFechar }: { aoFechar: () => void }) {
                       <td className="p-3 whitespace-nowrap">
                         {aula.horaInicio} às {aula.horaFim}
                       </td>
-                      <td className="p-3 font-medium text-zinc-900">
-                        {aula.disciplina}
+                      <td className="p-3">
+                        <span className="font-medium text-zinc-900">
+                          {aula.disciplina}
+                        </span>
+                      </td>
+                      <td className="p-3">
+                        {aula.lado ? (
+                          <span>Lado {aula.lado}</span>
+                        ) : (
+                          <span>Todos</span>
+                        )}
                       </td>
                       <td className="p-3">{aula.professor ?? "-"}</td>
                       <td className="p-3">{nomeDaSala(aula) ?? "-"}</td>

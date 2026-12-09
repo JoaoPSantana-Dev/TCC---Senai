@@ -38,9 +38,13 @@ export interface Sala {
   imagem: string;
 }
 
+export type Lado = "A" | "B";
+
 export interface HorarioAula {
   idHorariosAula: number;
   turma: string;
+  turmaBase?: string; // "TDS-03" para "TDS-03 (A)"
+  lado?: Lado | null; // vem do backend, null = turma inteira
   diaSemana: number;
   horaInicio: string;
   horaFim: string;
@@ -50,6 +54,15 @@ export interface HorarioAula {
   salaNome: string | null;
   idSala: number | null;
   sala?: Sala | null;
+}
+
+// "TDS-03", "TDS-03 (A)" e "TDS-03 (B)" são a mesma turma
+// mesma regra do backend em importacao/turma.util.ts
+export function turmaBase(turma: string): string {
+  const limpa = turma.replace(/\s+/g, " ").trim();
+  const achou =
+    /^(.*?)\s*(?:\(\s*(?:lado\s*)?[AB]\s*\)|\blado\s+[AB])\s*$/i.exec(limpa);
+  return (achou?.[1] ? achou[1].trim() : limpa).toUpperCase();
 }
 
 // o nome da sala como o administrador escreveu vale mais que o cadastro de salas

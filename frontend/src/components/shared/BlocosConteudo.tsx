@@ -1,9 +1,10 @@
 import Image from "next/image";
+import { urlImagemPagina } from "@/lib/imagens";
 
 // blocos simples de conteúdo para montar páginas no gerenciador
 // título, subtítulo, texto, lista e imagem
 // todos levam data-bloco, o LayoutPagina usa isso para desenhar o cartão claro em volta deles,
-// igual ao das páginas de texto originais como biblioteca, sobre, etc, tanto no totem quanto no editor
+// igual ao das páginas de texto originais como biblioteca, sobre, etc, tanto no hub quanto no editor
 
 const coluna = "mx-auto w-full max-w-4xl";
 
@@ -58,20 +59,28 @@ export function BlocoLista({ itens }: { itens: string }) {
 }
 
 interface BlocoImagemProps {
-  nomeImagem: string;
+  nomeImagem?: string;
   alt?: string;
 }
 
 export function BlocoImagem({ nomeImagem, alt = "" }: BlocoImagemProps) {
+  const src = urlImagemPagina(nomeImagem);
+
   return (
     <figure data-bloco className={`${coluna} flex justify-center`}>
-      <Image
-        src={`/${nomeImagem}`}
-        alt={alt}
-        width={800}
-        height={600}
-        className="h-auto w-full max-w-xl rounded-xl border object-contain"
-      />
+      {src ? (
+        <Image
+          src={src}
+          alt={alt}
+          width={800}
+          height={600}
+          className="h-auto w-full max-w-xl rounded-xl border object-contain"
+        />
+      ) : (
+        <div className="flex h-48 w-full max-w-xl items-center justify-center rounded-xl border border-dashed text-sm text-zinc-400">
+          Nenhuma imagem enviada
+        </div>
+      )}
     </figure>
   );
 }

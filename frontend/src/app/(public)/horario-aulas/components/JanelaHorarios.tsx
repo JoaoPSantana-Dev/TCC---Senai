@@ -46,7 +46,7 @@ export function JanelaHorarios({
       onClick={(e) => {
         if (e.target === ref.current) aoFechar();
       }}
-      className="m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-4xl flex-col overflow-hidden rounded-2xl bg-white p-0 text-zinc-900 shadow-xl backdrop:bg-black/40 open:flex"
+      className="m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-6xl flex-col overflow-hidden rounded-2xl bg-white p-0 text-zinc-900 shadow-xl backdrop:bg-black/40 open:flex"
     >
       <header className="flex items-start justify-between gap-4 border-b border-zinc-200 p-5">
         <div className="min-w-0">

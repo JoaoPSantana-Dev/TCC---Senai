@@ -15,11 +15,20 @@ export interface ItemMenu {
   somenteAdministrador?: boolean;
 }
 
-// páginas que o totem usa por trás e que não são destino de navegação
+// páginas que o hub usa por trás e que não são destino de navegação
 const slugsForaDoMenu = ["homepage", "descanso"];
 
 // todas as páginas estão no banco
-export const rotasFixasTotem: ItemMenu[] = [];
+export const rotasFixasHub: ItemMenu[] = [
+  { titulo: "Sobre o SENAI", href: "/sobre", icone: "info" },
+  {
+    titulo: "Sobre o SENAI Mariano Ferraz",
+    href: "/sobre-senai-mariano-ferraz",
+    icone: "predio",
+  },
+  { titulo: "Horário das aulas", href: "/horario-aulas", icone: "relogio" },
+  { titulo: "Mapa da escola", href: "/mapa", icone: "mapa" },
+];
 
 export const rotasPrivadas: ItemMenu[] = [
   {
@@ -37,9 +46,7 @@ export const rotasPrivadas: ItemMenu[] = [
 ];
 
 function itensReserva(administrador: boolean) {
-  return administrador
-    ? [...rotasFixasTotem, ...rotasPrivadas]
-    : rotasFixasTotem;
+  return administrador ? [...rotasFixasHub, ...rotasPrivadas] : rotasFixasHub;
 }
 
 // ícone das páginas que já existem, as novas usam "info"
@@ -67,7 +74,7 @@ export function montarItensMenu(
     )
     .filter(
       (pagina) =>
-        pagina.tipoPagina === "Totem" ||
+        pagina.tipoPagina === "Geral" ||
         (administrador && pagina.tipoPagina === "Administrador"),
     )
     .map((pagina) => ({
@@ -79,7 +86,7 @@ export function montarItensMenu(
       somenteAdministrador: pagina.tipoPagina === "Administrador",
     }));
 
-  const fixas = [...rotasFixasTotem, ...(administrador ? rotasPrivadas : [])];
+  const fixas = [...rotasFixasHub, ...(administrador ? rotasPrivadas : [])];
 
   return [...fixas, ...dasPaginas].sort(
     (a, b) =>
@@ -90,7 +97,7 @@ export function montarItensMenu(
 
 // lista completa de páginas do banco, sem filtrar por quem está vendo
 // devolve null se a API estiver fora do ar
-// sem o token de um administrador, o backend só devolve as páginas do tipo "Totem"
+// sem o token de um administrador, o backend só devolve as páginas do tipo "Geral"
 export async function buscarPaginasResumo(
   token?: string,
 ): Promise<PaginaResumo[] | null> {
@@ -131,10 +138,10 @@ export async function buscarItensMenu(
 export async function buscarItensMenuNoNavegador(): Promise<ItemMenu[]> {
   try {
     const resposta = await fetch("/api/menu", { cache: "no-store" });
-    if (!resposta.ok) return rotasFixasTotem;
+    if (!resposta.ok) return rotasFixasHub;
     return await resposta.json();
   } catch {
-    return rotasFixasTotem;
+    return rotasFixasHub;
   }
 }
 

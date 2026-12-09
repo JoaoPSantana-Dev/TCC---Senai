@@ -9,7 +9,7 @@ export const apiUrl = (
   process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001"
 ).replace(/\/+$/, "");
 
-export const tiposPagina = ["Administrador", "Totem"] as const;
+export const tiposPagina = ["Administrador", "Geral"] as const;
 export type TipoPagina = (typeof tiposPagina)[number];
 
 export const limiteNomePagina = 100;
@@ -27,6 +27,10 @@ export const slugsReservados: readonly string[] = [
   "usuarios",
   "seguranca",
   "api",
+  "sobre",
+  "sobre-senai-mariano-ferraz",
+  "horario-aulas",
+  "mapa",
 ];
 
 export interface ComponentePagina {

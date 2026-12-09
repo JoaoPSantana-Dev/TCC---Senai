@@ -4,7 +4,7 @@ import {
 } from "@/app/(public)/homepage/HomepageMenu.data";
 import { buscarPaginaPorSlug } from "@/lib/paginas";
 import { PaginaRenderizada } from "@/components/shared/PaginaRenderizada";
-import { buscarPaginasResumo, itensDoMenu } from "@/lib/menuTotem";
+import { buscarPaginasResumo, itensDoMenu } from "@/lib/menuHub";
 import { sincronizarCartoes } from "@/lib/cartoesHomepage";
 import { ehAdministrador, obterToken } from "@/lib/sessao";
 

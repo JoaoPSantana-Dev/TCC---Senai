@@ -1,4 +1,4 @@
-import type { ItemMenu } from "./menuTotem";
+import type { ItemMenu } from "./menuHub";
 import {
   regexSlug,
   slugsReservados,

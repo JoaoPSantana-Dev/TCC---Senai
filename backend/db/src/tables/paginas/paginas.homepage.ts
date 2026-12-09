@@ -19,7 +19,7 @@ export interface DadosPaginaParaCartao {
 
 export const slugHomepage = 'homepage';
 
-// páginas que o totem usa por trás e que não são destino de navegação (igual ao menuTotem.ts do frontend)
+// páginas que o hub usa por trás e que não são destino de navegação igual ao menuHub.ts do frontend
 const slugsForaDoMenu: readonly string[] = [slugHomepage, 'descanso'];
 
 // rotas fixas do frontend que só o administrador abre (igual ao proxy.ts do frontend)

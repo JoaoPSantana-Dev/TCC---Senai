@@ -5,7 +5,7 @@ import { validarIcone } from './icone.validacao';
 // frontend/src/lib/paginas.ts e frontend/src/app/(private)/gerenciador-paginas/components/registroComponentes.tsx
 // se mudar algo aqui, lembre de mudar lá também
 
-export const tiposPagina = ['Administrador', 'Totem'] as const;
+export const tiposPagina = ['Administrador', 'Geral'] as const;
 
 // letras minúsculas, números e hífen. Sem hífen no começo/fim e sem "--"
 export const regexSlug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -22,19 +22,19 @@ export const slugsReservados: readonly string[] = [
   'usuarios',
   'seguranca',
   'api',
+  'sobre',
+  'sobre-senai-mariano-ferraz',
+  'horario-aulas',
+  'mapa',
 ];
 
-// páginas que o totem busca pelo slug (se forem apagadas, tudo explode)
+// páginas que o hub busca pelo slug (se forem apagadas, tudo explode)
 export const slugsDoSistema: readonly string[] = [
-  'sobre',
   'descanso',
   'homepage',
-  'mapa',
   'vagas-empregos',
   'vagas-estagios',
   'vagas-cursos',
-  'sobre-senai-mariano-ferraz',
-  'horario-aulas',
   'biblioteca',
 ];
 
@@ -189,13 +189,16 @@ export const schemaComponentes: Record<string, Record<string, CampoSchema>> = {
   VagasEmprego: {},
   VagasEstagio: {},
   VagasCursos: {},
-  Noticias: {},
 };
 
 export const tiposComponentes = Object.keys(schemaComponentes);
 
 const regexCaminho = /^\/[A-Za-z0-9\-_/]*$/;
+// aceita o nome de um arquivo da pasta public
+// ou a URL de uma imagem enviada pelo editor vercel blob, pasta paginas/
 const regexArquivoImagem = /^[A-Za-z0-9._-]+\.(png|jpe?g|webp|svg|gif)$/i;
+const regexUrlImagemEnviada =
+  /^https:\/\/[a-z0-9-]+\.public\.blob\.vercel-storage\.com\/paginas\/[A-Za-z0-9._-]+\.(png|jpe?g|webp|gif)$/i;
 
 // devolve a lista de erros das props de apenas um componente
 export function validarPropsComponente(
@@ -267,9 +270,13 @@ export function validarPropsComponente(
         `${prefixo}: "${nome}" deve ser um caminho interno que comece com "/"`,
       );
     }
-    if (campo.formato === 'arquivo-imagem' && !regexArquivoImagem.test(valor)) {
+    if (
+      campo.formato === 'arquivo-imagem' &&
+      !regexArquivoImagem.test(valor) &&
+      !regexUrlImagemEnviada.test(valor)
+    ) {
       erros.push(
-        `${prefixo}: "${nome}" deve ser o nome de um arquivo de imagem (ex.: foto.png)`,
+        `${prefixo}: "${nome}" deve ser uma imagem enviada pelo editor ou o nome de um arquivo de imagem (ex.: foto.png)`,
       );
     }
   }
