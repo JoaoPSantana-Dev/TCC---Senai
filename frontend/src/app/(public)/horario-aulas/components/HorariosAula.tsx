@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
+import { useRouter } from "next/navigation";
 import { MapPin } from "lucide-react";
 import {
   buscarHorarios,
@@ -26,6 +27,7 @@ interface HorariosCarregados {
 
 export function HorariosAula() {
   const idSelect = useId();
+  const router = useRouter();
 
   const [turmas, setTurmas] = useState<string[] | null>(null); // null = carregando
   const [escolhida, setEscolhida] = useState("");
@@ -93,6 +95,20 @@ export function HorariosAula() {
     return () => clearInterval(intervalo);
   }, []);
 
+  const abrirNoMapa = (aula?: HorarioAula) => {
+    const params = new URLSearchParams();
+    if (turma) params.set("turma", turma);
+
+    const aulaAlvo = aula ?? horarios.find((h) => h.sala || h.salaNome);
+    if (aulaAlvo?.sala?.bloco) params.set("bloco", aulaAlvo.sala.bloco);
+    if (aulaAlvo?.sala?.andar) params.set("andar", aulaAlvo.sala.andar);
+
+    const nomeSalaAlvo = aulaAlvo?.sala?.nomeSala ?? aulaAlvo?.salaNome;
+    if (nomeSalaAlvo) params.set("sala", nomeSalaAlvo);
+
+    router.push(`/mapa?${params.toString()}`);
+  };
+
   const grade = montarGrade(horarios);
   const hoje = agora ? diaDaSemana(agora) : null;
   const horaAgora = agora ? horaDoDia(agora) : null;
@@ -153,9 +169,22 @@ export function HorariosAula() {
           </select>
         </div>
 
-        {turnosDaTurma && (
-          <p className="text-sm text-zinc-600">Turno: {turnosDaTurma}</p>
-        )}
+        <div className="flex flex-wrap items-center gap-3">
+          {turnosDaTurma && (
+            <p className="text-sm text-zinc-600">Turno: {turnosDaTurma}</p>
+          )}
+
+          {turma && horarios.length > 0 && (
+            <button
+              type="button"
+              onClick={() => abrirNoMapa()}
+              className="flex items-center gap-2 rounded-full bg-red-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-red-700 active:scale-95 cursor-pointer"
+            >
+              <MapPin aria-hidden="true" className="size-4" />
+              Ver salas no mapa
+            </button>
+          )}
+        </div>
       </div>
 
       {erro && (
@@ -188,7 +217,7 @@ export function HorariosAula() {
                     key={dia}
                     scope="col"
                     aria-current={dia === hoje ? "date" : undefined}
-                    className={`p-3 font-semibold text-center ${
+                    className={`p-3 text-center font-semibold ${
                       dia === hoje ? "bg-red-50 text-red-700" : "text-zinc-800"
                     }`}
                   >
@@ -244,6 +273,7 @@ export function HorariosAula() {
                                 key={aula.idHorariosAula}
                                 aula={aula}
                                 acontecendo={acontecendo}
+                                onVerMapa={() => abrirNoMapa(aula)}
                               />
                             ))}
                           </div>
@@ -264,9 +294,11 @@ export function HorariosAula() {
 function CardAula({
   aula,
   acontecendo,
+  onVerMapa,
 }: {
   aula: HorarioAula;
   acontecendo: boolean;
+  onVerMapa: () => void;
 }) {
   const sala = nomeDaSala(aula);
 
@@ -286,11 +318,15 @@ function CardAula({
       )}
       {aula.professor && <p className="text-zinc-600">{aula.professor}</p>}
       {sala && (
-        <p className="mt-0.5 flex items-center gap-1 text-zinc-600">
+        <button
+          type="button"
+          onClick={onVerMapa}
+          className="mt-1 inline-flex items-center gap-1 rounded-md bg-zinc-200/80 px-2 py-0.5 text-xs font-medium text-zinc-800 transition-colors hover:bg-red-600 hover:text-white cursor-pointer"
+        >
           <MapPin aria-hidden="true" className="size-3.5 shrink-0" />
           <span className="sr-only">Sala </span>
-          {sala}
-        </p>
+          <span>{sala} · Ver no mapa</span>
+        </button>
       )}
       {acontecendo && (
         <p className="mt-1 text-xs font-semibold text-red-700">
