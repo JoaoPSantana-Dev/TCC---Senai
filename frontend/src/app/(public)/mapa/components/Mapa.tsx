@@ -4,7 +4,13 @@ import Image from "next/image";
 import { Titulo } from "@/components/shared/TituloTotem";
 import { apiUrl } from "@/lib/paginas";
 import { useRouter, useSearchParams } from "next/navigation";
-import { type MouseEvent, useEffect, useMemo, useState } from "react";
+import {
+  type ChangeEvent,
+  type MouseEvent,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 import { toast } from "sonner";
 import {
   PLANTAS,
@@ -36,6 +42,16 @@ interface SalaAPI {
   imagem?: string | null;
   destaque?: boolean;
   horarios?: HorarioAulaAPI[];
+}
+
+function urlImagemSala(caminho?: string | null): string | null {
+  if (!caminho) return null;
+  if (caminho.startsWith("http://") || caminho.startsWith("https://")) {
+    return caminho;
+  }
+  const base = apiUrl.replace(/\/$/, "");
+  const path = caminho.startsWith("/") ? caminho : `/${caminho}`;
+  return `${base}${path}`;
 }
 
 /** Decide qual planta abrir a partir dos filtros da URL. */
@@ -75,7 +91,6 @@ export function Mapa() {
   const salaFiltro = searchParams.get("sala");
   const modoCalibrar = searchParams.get("calibrar") === "1";
 
-  // A aba escolhida na mão só vale para os filtros atuais da URL.
   const assinatura = [blocoFiltro, andarFiltro, salaFiltro].join("|");
   const [escolhaManual, setEscolhaManual] = useState<{
     assinatura: string;
@@ -101,7 +116,20 @@ export function Mapa() {
     y: number;
   } | null>(null);
 
+  const [arquivoImagem, setArquivoImagem] = useState<File | null>(null);
+  const [previewImagem, setPreviewImagem] = useState<string | null>(null);
+  const [salvandoImagem, setSalvandoImagem] = useState(false);
+
   const chavePlanta = plantaAtiva?.chave;
+
+  // Limpa seleção pendente ao fechar ou trocar de sala no modal
+  useEffect(() => {
+    setArquivoImagem(null);
+    setPreviewImagem((anterior) => {
+      if (anterior) URL.revokeObjectURL(anterior);
+      return null;
+    });
+  }, [pontoAberto]);
 
   // Busca no banco as salas da planta (foto, título e aulas da turma).
   useEffect(() => {
@@ -165,7 +193,6 @@ export function Mapa() {
     if (salaFiltro && chavesDoPonto(ponto).includes(chaveSala(salaFiltro))) {
       return true;
     }
-    // Sem turma, o backend devolve as aulas de todas as turmas: não destacar.
     if (!turmaFiltro) return false;
     const sala = salaDoPonto(ponto);
     return Boolean(sala?.destaque) || (sala?.horarios?.length ?? 0) > 0;
@@ -180,7 +207,80 @@ export function Mapa() {
     console.log(`{ x: ${x}, y: ${y} }`);
   };
 
+  const aoEscolherArquivo = (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0] ?? null;
+    if (previewImagem) URL.revokeObjectURL(previewImagem);
+
+    if (!file) {
+      setArquivoImagem(null);
+      setPreviewImagem(null);
+      return;
+    }
+
+    if (!file.type.startsWith("image/")) {
+      toast.error("Selecione um arquivo de imagem válido.");
+      return;
+    }
+
+    setArquivoImagem(file);
+    setPreviewImagem(URL.createObjectURL(file));
+  };
+
+  const aoCadastrarImagem = async () => {
+    if (!pontoAberto || !plantaAtiva || !arquivoImagem) return;
+
+    const salaAtual = salaDoPonto(pontoAberto);
+    const idSala = salaAtual?.idSala ?? 0;
+
+    const formData = new FormData();
+    formData.append("imagem", arquivoImagem);
+    formData.append("nomeSala", salaAtual?.nomeSala ?? pontoAberto.nome);
+    formData.append("bloco", salaAtual?.bloco ?? plantaAtiva.bloco);
+    formData.append("andar", salaAtual?.andar ?? plantaAtiva.andar);
+    if (salaAtual?.titulo || pontoAberto.titulo) {
+      formData.append("titulo", salaAtual?.titulo ?? pontoAberto.titulo ?? "");
+    }
+
+    try {
+      setSalvandoImagem(true);
+      const res = await fetch(`/api/salas/${idSala}/imagem`, {
+        method: "POST",
+        body: formData,
+      });
+
+      if (!res.ok) {
+        const erro = await res.json().catch(() => ({}));
+        throw new Error(erro.message || "Não foi possível salvar a imagem.");
+      }
+
+      const salaAtualizada: SalaAPI = await res.json();
+
+      setSalaBackend((prev) => ({
+        ...prev,
+        [chaveSala(salaAtualizada.nomeSala)]: {
+          ...salaAtual,
+          ...salaAtualizada,
+        },
+      }));
+
+      setArquivoImagem(null);
+      if (previewImagem) {
+        URL.revokeObjectURL(previewImagem);
+        setPreviewImagem(null);
+      }
+
+      toast.success("Imagem da sala salva com sucesso!");
+    } catch (error) {
+      toast.error(
+        error instanceof Error ? error.message : "Erro ao enviar imagem.",
+      );
+    } finally {
+      setSalvandoImagem(false);
+    }
+  };
+
   const salaAberta = pontoAberto ? salaDoPonto(pontoAberto) : undefined;
+  const imagemExibida = previewImagem ?? urlImagemSala(salaAberta?.imagem);
 
   return (
     <Titulo texto="">
@@ -222,11 +322,10 @@ export function Mapa() {
                   onClick={() =>
                     setEscolhaManual({ assinatura, chave: p.chave })
                   }
-                  className={`rounded-full px-5 py-2 text-sm font-semibold transition-all active:scale-95 cursor-pointer ${
-                    ativa
+                  className={`rounded-full px-5 py-2 text-sm font-semibold transition-all active:scale-95 cursor-pointer ${ativa
                       ? "bg-zinc-800 text-white"
                       : "bg-white text-zinc-700 shadow-sm ring-1 ring-zinc-300"
-                  }`}
+                    }`}
                 >
                   {p.bloco} · {p.andar}
                 </button>
@@ -249,11 +348,9 @@ export function Mapa() {
         ) : (
           <>
             <div className="overflow-x-auto rounded-xl border border-zinc-300 bg-white shadow-inner">
-              {/* No celular a planta mantém largura mínima e rola de lado. */}
               <div
-                className={`relative min-w-[900px] ${
-                  modoCalibrar ? "cursor-crosshair" : ""
-                }`}
+                className={`relative min-w-[900px] ${modoCalibrar ? "cursor-crosshair" : ""
+                  }`}
                 onClick={aoClicarNoMapa}
               >
                 <Image
@@ -329,27 +426,40 @@ export function Mapa() {
             <div
               role="dialog"
               aria-modal="true"
-              aria-label={`Sala ${salaAberta?.nomeSala ?? pontoAberto.nome}`}
+              aria-label={`Sala ${salaAberta?.nomeSala ?? pontoAberto.titulo}`}
               className="flex max-h-[95vh] w-full max-w-2xl flex-col items-center overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
-              <h2 className="text-center text-2xl font-bold text-zinc-800">
-                {salaAberta?.nomeSala ?? pontoAberto.nome}
-                {(salaAberta?.titulo || pontoAberto.titulo)
-                  ? ` — ${salaAberta?.titulo || pontoAberto.titulo}`
-                  : ""}
-              </h2>
+              {(() => {
+                const nomeExibido = salaAberta?.nomeSala ?? pontoAberto.nome;
+                const tituloBancoValido =
+                  salaAberta?.titulo &&
+                    chaveSala(salaAberta.titulo) !== chaveSala(nomeExibido)
+                    ? salaAberta.titulo
+                    : undefined;
+                const tituloExibido = tituloBancoValido ?? pontoAberto.titulo;
+                const mostrarTitulo =
+                  tituloExibido &&
+                  chaveSala(tituloExibido) !== chaveSala(nomeExibido);
+
+                return (
+                  <h2 className="text-center text-2xl font-bold text-zinc-800">
+                    {nomeExibido}
+                    {mostrarTitulo ? ` — ${tituloExibido}` : ""}
+                  </h2>
+                );
+              })()}
               <p className="mb-4 text-sm text-zinc-500">
                 {salaAberta?.bloco ?? plantaAtiva.bloco} ·{" "}
                 {salaAberta?.andar ?? plantaAtiva.andar}
               </p>
 
               <div className="flex min-h-[260px] w-full items-center justify-center rounded-xl border bg-zinc-50 p-2">
-                {salaAberta?.imagem ? (
+                {imagemExibida ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
-                    src={salaAberta.imagem}
-                    alt={`Imagem da sala ${salaAberta.nomeSala}`}
+                    src={imagemExibida}
+                    alt={`Imagem da sala ${salaAberta?.nomeSala ?? pontoAberto.nome}`}
                     className="h-auto max-h-[55vh] w-full rounded-lg object-contain"
                   />
                 ) : (
@@ -359,6 +469,31 @@ export function Mapa() {
                     </p>
                   </div>
                 )}
+              </div>
+
+              <div className="mt-4 w-full rounded-xl border border-zinc-200 bg-zinc-50 p-4">
+                <p className="mb-2 text-sm font-semibold text-zinc-800">
+                  {salaAberta?.imagem
+                    ? "Alterar imagem desta sala"
+                    : "Cadastrar imagem para esta sala"}
+                </p>
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={aoEscolherArquivo}
+                    disabled={salvandoImagem}
+                    className="block w-full text-sm text-zinc-600 file:mr-3 file:cursor-pointer file:rounded-full file:border-0 file:bg-zinc-200 file:px-4 file:py-2 file:text-xs file:font-semibold file:text-zinc-800 hover:file:bg-zinc-300"
+                  />
+                  <button
+                    type="button"
+                    disabled={!arquivoImagem || salvandoImagem}
+                    onClick={aoCadastrarImagem}
+                    className="shrink-0 cursor-pointer rounded-full bg-red-600 px-5 py-2 text-sm font-semibold text-white transition-all hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    {salvandoImagem ? "Salvando..." : "Salvar imagem"}
+                  </button>
+                </div>
               </div>
 
               {turmaFiltro &&
@@ -384,7 +519,7 @@ export function Mapa() {
               <button
                 type="button"
                 onClick={() => setPontoAberto(null)}
-                className="mt-5 rounded-full bg-zinc-800 px-6 py-2 font-medium text-white transition-all active:bg-zinc-900"
+                className="mt-5 cursor-pointer rounded-full bg-zinc-800 px-6 py-2 font-medium text-white transition-all active:bg-zinc-900"
               >
                 Fechar
               </button>
@@ -406,11 +541,11 @@ function PontoNoMapa({
   onAbrir: () => void;
 }) {
   const apoio = ponto.tipo === "apoio";
-  const rotulo = ponto.titulo && ponto.titulo !== ponto.nome
-    ? `${ponto.nome} · ${ponto.titulo}`
-    : ponto.nome;
+  const rotulo =
+    ponto.titulo && ponto.titulo !== ponto.nome
+      ? `${ponto.nome} · ${ponto.titulo}`
+      : ponto.nome;
 
-  // Evita que a etiqueta saia da imagem nas bordas.
   const alinhamento =
     ponto.x > 82
       ? "right-0"
@@ -433,9 +568,8 @@ function PontoNoMapa({
         onAbrir();
       }}
       style={{ left: `${ponto.x}%`, top: `${ponto.y}%` }}
-      className={`group absolute -translate-x-1/2 -translate-y-1/2 touch-manipulation items-center justify-center rounded-full outline-none hover:z-30 focus-visible:z-30 flex cursor-pointer ${
-        destaque ? "z-20" : "z-10"
-      } ${apoio ? "h-9 w-9" : "h-11 w-11"}`}
+      className={`group absolute -translate-x-1/2 -translate-y-1/2 touch-manipulation items-center justify-center rounded-full outline-none hover:z-30 focus-visible:z-30 flex cursor-pointer ${destaque ? "z-20" : "z-10"
+        } ${apoio ? "h-9 w-9" : "h-11 w-11"}`}
     >
       {destaque && (
         <span className="absolute h-9 w-9 animate-ping rounded-full bg-red-500/60" />
@@ -444,9 +578,8 @@ function PontoNoMapa({
         className={`relative block rounded-full border-2 shadow-md ring-1 ring-black/20 transition-transform group-hover:scale-110 group-focus-visible:ring-4 group-focus-visible:ring-sky-400 group-active:scale-90 ${aparencia}`}
       />
       <span
-        className={`pointer-events-none absolute bottom-full mb-0.5 w-max max-w-[16rem] rounded-md bg-zinc-900 px-2 py-1 text-center text-xs font-semibold text-white shadow-lg transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 ${alinhamento} ${
-          destaque ? "opacity-100" : "opacity-0"
-        }`}
+        className={`pointer-events-none absolute bottom-full mb-0.5 w-max max-w-[16rem] rounded-md bg-zinc-900 px-2 py-1 text-center text-xs font-semibold text-white shadow-lg transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 ${alinhamento} ${destaque ? "opacity-100" : "opacity-0"
+          }`}
       >
         {rotulo}
       </span>

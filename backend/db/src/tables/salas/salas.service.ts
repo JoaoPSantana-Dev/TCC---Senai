@@ -1,8 +1,7 @@
 import { CreateSalaDto } from '../dto/create-sala.dto';
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
 import { UpdateSalaDto } from '../dto/update-sala.dto';
-import { equals } from 'class-validator';
 
 @Injectable()
 export class SalasService {
@@ -47,10 +46,56 @@ export class SalasService {
     });
   }
 
+  async atualizarImagemSala(
+    id: number,
+    caminhoImagem: string,
+    fallback?: {
+      nomeSala: string;
+      bloco: string;
+      andar: string;
+      titulo?: string;
+    },
+  ) {
+    if (id > 0) {
+      return this.prisma.sala.update({
+        where: { idSala: id },
+        data: { imagem: caminhoImagem },
+      });
+    }
+
+    if (!fallback?.nomeSala || !fallback?.bloco || !fallback?.andar) {
+      throw new NotFoundException('Sala não encontrada para vincular a imagem.');
+    }
+
+    const existente = await this.prisma.sala.findFirst({
+      where: {
+        nomeSala: fallback.nomeSala,
+        bloco: fallback.bloco,
+      },
+    });
+
+    if (existente) {
+      return this.prisma.sala.update({
+        where: { idSala: existente.idSala },
+        data: { imagem: caminhoImagem },
+      });
+    }
+
+    return this.prisma.sala.create({
+      data: {
+        nomeSala: fallback.nomeSala,
+        bloco: fallback.bloco,
+        andar: fallback.andar,
+        titulo: fallback.titulo ?? '',
+        imagem: caminhoImagem,
+      },
+    });
+  }
+
   async getMapaSalas(filtro?: { bloco?: string; andar?: string; turma?: string }) {
     if (!filtro?.bloco && !filtro?.andar && !filtro?.turma) {
       return [];
-    };
+    }
 
     const turmaNormalizada = filtro.turma?.trim().toUpperCase();
 
@@ -66,15 +111,14 @@ export class SalasService {
       },
     });
 
-    // Busca também hórarios importados via planilha onde salaNome bate com nomeSala
     const aulasPorNomeSala = turmaNormalizada
       ? await this.prisma.horarioAula.findMany({
-        where: {
-          turma: turmaNormalizada,
-          salaNome: { not: null },
-        },
-      })
-    : [];
+          where: {
+            turma: turmaNormalizada,
+            salaNome: { not: null },
+          },
+        })
+      : [];
 
     return salas.map((sala) => {
       const aulasPorTexto = aulasPorNomeSala.filter(
