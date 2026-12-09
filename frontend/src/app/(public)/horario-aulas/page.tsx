@@ -11,7 +11,7 @@ export default async function HorarioAulas() {
   const administrador = await ehAdministrador();
 
   return (
-    <EstruturaHub mostrarNoticias={false}>
+    <EstruturaHub>
       <Titulo texto="Horário das aulas">
         <div className="flex w-full max-w-7xl flex-col gap-8 px-4 pb-12">
           <HorariosAula />

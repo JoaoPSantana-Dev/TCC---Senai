@@ -34,7 +34,7 @@ export function LayoutPagina({
 
   if (slug === "homepage") {
     return (
-      <EstruturaHub mostrarNoticias={false} ocultarMenu headerSemMargem>
+      <EstruturaHub ocultarMenu headerSemMargem>
         <HeroNoticias />
         <nav className="mx-auto w-full max-w-6xl rounded-xl px-4 py-10">
           {children}
@@ -44,7 +44,7 @@ export function LayoutPagina({
   }
 
   return (
-    <EstruturaHub mostrarNoticias={false} ocultarMenu={ocultarMenu}>
+    <EstruturaHub ocultarMenu={ocultarMenu}>
       <Titulo texto={nomePagina} />
       <div className="flex flex-col justify-center max-w-6xl w-full p-6 md:p-12 mx-auto">
         <section className={`flex flex-col gap-6 w-full ${cartaoDosBlocos}`}>

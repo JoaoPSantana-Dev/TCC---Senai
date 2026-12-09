@@ -3,7 +3,7 @@ import { EstruturaHub } from "@/components/shared/EstruturaHub";
 
 export default async function SobreMariano() {
   return (
-    <EstruturaHub mostrarNoticias={false}>
+    <EstruturaHub>
       <Titulo texto="SENAI Mariano Ferraz">
         <section className="my-8 w-full p-8 shadow-md bg-[#f9f9f9] lg:w-1/2 lg:rounded-2xl items-center justify-center">
           <div className="text-justify text-base mb-4">

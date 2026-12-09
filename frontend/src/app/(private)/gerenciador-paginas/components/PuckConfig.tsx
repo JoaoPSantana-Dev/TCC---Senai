@@ -170,20 +170,6 @@ const componentes = Object.fromEntries(
                 } as Field,
               }
             : {}),
-          // painel das notícias, também só um lugar na barra da direita
-          // não guarda valor
-          ...(definicao.painelDeNoticias
-            ? {
-                __noticias: {
-                  type: "custom",
-                  render: () => (
-                    <FieldLabel label="Notícias cadastradas">
-                      <PainelNoticiasNoEditor />
-                    </FieldLabel>
-                  ),
-                } as Field,
-              }
-            : {}),
         },
         defaultProps: Object.fromEntries(
           definicao.campos

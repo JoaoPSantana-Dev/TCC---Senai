@@ -189,7 +189,6 @@ export const schemaComponentes: Record<string, Record<string, CampoSchema>> = {
   VagasEmprego: {},
   VagasEstagio: {},
   VagasCursos: {},
-  Noticias: {},
 };
 
 export const tiposComponentes = Object.keys(schemaComponentes);

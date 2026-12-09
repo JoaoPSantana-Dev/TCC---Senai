@@ -5,7 +5,7 @@ import Image from "next/image";
 
 export default function Biblioteca() {
   return (
-    <EstruturaHub mostrarNoticias={false}>
+    <EstruturaHub>
       <Titulo texto='Biblioteca SENAI "Mariano Ferraz"'>
         <section className="my-8 w-full p-8 shadow-md bg-[#f9f9f9] lg:w-1/2 lg:rounded-2xl">
           <div className="text-justify text-base mb-4">

@@ -60,7 +60,6 @@ export interface DefinicaoComponente {
   componente: ComponentType<any>;
   campos: CampoComponente[];
   painelDeVagas?: TipoVaga;
-  painelDeNoticias?: boolean;
 }
 
 const opcoesIcones: OpcaoCampo[] = Object.entries(iconesMenu).map(

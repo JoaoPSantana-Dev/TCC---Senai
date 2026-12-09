@@ -4,7 +4,6 @@ import { Footer } from "./Footer";
 
 interface EstruturaHubProps {
   children: ReactNode;
-  mostrarNoticias?: boolean;
   ocultarMenu?: boolean;
   headerSemMargem?: boolean;
 }
