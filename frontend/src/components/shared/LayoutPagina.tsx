@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { EstruturaHub } from "@/components/shared/EstruturaHub";
 import { Titulo } from "@/components/shared/TituloHub";
 import { HeroNoticias } from "@/components/shared/HeroNoticias";
+import { FundoParticulas } from "@/components/shared/FundoParticulas";
 
 // a "moldura" padrão de cada tipo de página
 // é usada pela página pública PaginaRenderizada e pelo canvas do editor puck
@@ -34,12 +35,15 @@ export function LayoutPagina({
 
   if (slug === "homepage") {
     return (
-      <EstruturaHub ocultarMenu headerSemMargem>
+      <>
+      <FundoParticulas />
+      <EstruturaTotem mostrarNoticias={false} ocultarMenu headerSemMargem>
         <HeroNoticias />
         <nav className="mx-auto w-full max-w-6xl rounded-xl px-4 py-10">
           {children}
         </nav>
-      </EstruturaHub>
+      </EstruturaTotem>
+      </>
     );
   }
 

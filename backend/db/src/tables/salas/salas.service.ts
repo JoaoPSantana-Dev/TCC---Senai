@@ -6,7 +6,7 @@ import { equals } from 'class-validator';
 
 @Injectable()
 export class SalasService {
-  constructor(private prisma: PrismaService) { }
+  constructor(private prisma: PrismaService) {}
 
   criarSala(createSalaDto: CreateSalaDto) {
     return this.prisma.sala.create({
@@ -23,6 +23,7 @@ export class SalasService {
   listarTodasSalas() {
     return this.prisma.sala.findMany({
       include: { horarios: true },
+      orderBy: [{ bloco: 'asc' }, { andar: 'asc' }, { nomeSala: 'asc' }],
     });
   }
 
@@ -46,22 +47,57 @@ export class SalasService {
     });
   }
 
-  async getMapaSalas(cursoId?: string) {
+  async getMapaSalas(filtro?: { bloco?: string; andar?: string; turma?: string }) {
+    if (!filtro?.bloco && !filtro?.andar && !filtro?.turma) {
+      return [];
+    };
+
+    const turmaNormalizada = filtro.turma?.trim().toUpperCase();
+
     const salas = await this.prisma.sala.findMany({
+      where: {
+        ...(filtro.bloco ? { bloco: filtro.bloco } : {}),
+        ...(filtro.andar ? { andar: filtro.andar } : {}),
+      },
       include: {
-        horarios: cursoId
-          ? { where: { turma: { equals: cursoId } } }
-          : true
+        horarios: turmaNormalizada
+          ? { where: { turma: { equals: turmaNormalizada } } }
+          : true,
       },
     });
 
-    return salas.map((sala) => ({
-      idSala: sala.idSala,
-      nomeSala: sala.nomeSala,
-      bloco: sala.bloco,
-      andar: sala.andar,
-      imagem: sala.imagem,
-      destaque: sala.horarios && sala.horarios.length > 0
-    }));
+    // Busca também hórarios importados via planilha onde salaNome bate com nomeSala
+    const aulasPorNomeSala = turmaNormalizada
+      ? await this.prisma.horarioAula.findMany({
+        where: {
+          turma: turmaNormalizada,
+          salaNome: { not: null },
+        },
+      })
+    : [];
+
+    return salas.map((sala) => {
+      const aulasPorTexto = aulasPorNomeSala.filter(
+        (a) => a.salaNome?.trim().toUpperCase() === sala.nomeSala.trim().toUpperCase(),
+      );
+
+      const todosHorarios = [
+        ...sala.horarios,
+        ...aulasPorTexto.filter(
+          (a) => !sala.horarios.some((h) => h.idHorariosAula === a.idHorariosAula),
+        ),
+      ];
+
+      return {
+        idSala: sala.idSala,
+        nomeSala: sala.nomeSala,
+        titulo: sala.titulo,
+        bloco: sala.bloco,
+        andar: sala.andar,
+        imagem: sala.imagem,
+        horarios: sala.horarios,
+        destaque: todosHorarios.length > 0,
+      };
+    });
   }
 }

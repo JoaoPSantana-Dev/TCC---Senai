@@ -1,5 +1,5 @@
-import { EstruturaHub } from "@/components/shared/EstruturaHub";
-import { Titulo } from "@/components/shared/TituloHub";
+import { EstruturaTotem } from "@/components/shared/EstruturaTotem";
+import { Titulo } from "@/components/shared/TituloTotem";
 import { ehAdministrador } from "@/lib/sessao";
 import { HorariosAula } from "./components/HorariosAula";
 import { PainelAdminHorarios } from "./components/PainelAdminHorarios";

@@ -102,6 +102,7 @@ model VagaEstagio {
 model Sala {
   idSala   Int           @id @default(autoincrement()) @map("id_sala")
   nomeSala String
+  titulo   String
   andar    String
   bloco    String
   imagem   String?

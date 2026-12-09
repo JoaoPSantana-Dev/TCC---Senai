@@ -4,9 +4,9 @@ import {
   CartaoMenu,
   iconesMenu,
 } from "@/app/(public)/homepage/components/CartaoMenu";
-import { Mapa } from "@/app/(public)/mapa/Mapa";
-import { ObservacaoSecretaria } from "@/components/shared/ObservacaoSecretaria";
-import { Titulo } from "@/components/shared/TituloHub";
+import { Mapa } from "@/app/(public)/mapa/components/Mapa";
+import { Noticias } from "@/components/shared/Noticias";
+import { Titulo } from "@/components/shared/TituloTotem";
 import { VagasCursos } from "@/components/shared/VagasCursos";
 import { VagasEmprego } from "@/components/shared/VagasEmprego";
 import { VagasEstagio } from "@/components/shared/VagasEstagio";

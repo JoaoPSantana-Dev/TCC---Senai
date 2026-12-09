@@ -1,6 +1,7 @@
 import {
   BadRequestException,
   Injectable,
+  NotFoundException,
   UnprocessableEntityException,
   NotFoundException,
 } from '@nestjs/common';
@@ -31,15 +32,15 @@ const tamanhoDoLote = 500;
 
 @Injectable()
 export class HorariosAulaService {
-  constructor(private prisma: PrismaService) { }
+  constructor(private prisma: PrismaService) {}
 
   async criarHorarioAula(createHorarioAulaDto: CreateHorarioAulaDto) {
     if (createHorarioAulaDto.idSala) {
       const sala = await this.prisma.sala.findUnique({
-        where: { idSala: createHorarioAulaDto.idSala }
-      })
+        where: { idSala: createHorarioAulaDto.idSala },
+      });
 
-      if (!sala) throw new NotFoundException("Sala nao encontrada")
+      if (!sala) throw new NotFoundException('Sala nao encontrada');
     }
     return this.prisma.horarioAula.create({
       data: createHorarioAulaDto,
@@ -138,7 +139,7 @@ export class HorariosAulaService {
       include: { sala: true },
     });
     if (!buscarIdHorario) {
-      throw new NotFoundException("Sala nao encontrada")
+      throw new NotFoundException('Horário não encontrado');
     }
     return buscarIdHorario;
   }
@@ -154,9 +155,9 @@ export class HorariosAulaService {
     await this.listarUmHorario(id);
     if (updateAulaDto.idSala) {
       const sala = await this.prisma.sala.findUnique({
-        where: { idSala: updateAulaDto.idSala }
-      })
-      if (!sala) throw new NotFoundException("Sala nao encontrada")
+        where: { idSala: updateAulaDto.idSala },
+      });
+      if (!sala) throw new NotFoundException('Sala nao encontrada');
     }
     return this.prisma.horarioAula.update({
       where: { idHorariosAula: id },

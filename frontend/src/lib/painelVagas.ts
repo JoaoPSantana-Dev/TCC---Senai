@@ -1,3 +1,5 @@
+// lógica do painel de vagas de emprego, estágio e cursos
+
 export type Registro = Record<string, unknown>;
 
 // ícone que aparece antes de cada informação da linha
@@ -25,19 +27,14 @@ export interface ConfigPainel {
   nomeSingular: string; // "vaga", "curso"
   nomePlural: string; // "vagas", "cursos"
   textoVazio: string; // mostrado quando o banco não tem nenhum item
- 
-  // filtro (opcionais)
-  campoArea?: string; // campo usado nos chips de área (ex.: "areaEmprego")
-  camposBusca?: string[]; // campos considerados na busca por texto
-  placeholderBusca?: string; // texto do campo de busca
 }
- 
+
 // texto do campo, ou "" se estiver vazio/nulo
 export function valorDoCampo(registro: Registro | null, campo: string): string {
   const valor = registro?.[campo];
   return valor === null || valor === undefined ? "" : String(valor).trim();
 }
- 
+
 export function linhasPreenchidas(
   registro: Registro | null,
   campos: CampoPainel[],
