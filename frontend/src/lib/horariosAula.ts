@@ -33,6 +33,7 @@ export const regexHora = /^([01]\d|2[0-3]):[0-5]\d$/;
 export interface Sala {
   idSala: number;
   nomeSala: string;
+  titulo: string
   andar: string;
   bloco: string;
   imagem: string;
