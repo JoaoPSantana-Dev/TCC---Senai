@@ -32,7 +32,7 @@ export const opcoesUploadImagem = {
 // envia para o vercel blob dentro da pasta indicada e devolve a URL pública
 export async function enviarImagemBlob(
   arquivo: Express.Multer.File,
-  pasta: 'noticias' | 'paginas',
+  pasta: 'noticias' | 'paginas' | 'salas',
 ) {
   const { url } = await put(
     `${pasta}/${randomUUID()}${extensoes[arquivo.mimetype]}`,
